@@ -1,3 +1,4 @@
+import { LANGUAGE_OPTIONS } from '../i18n/languagePreference';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
@@ -417,9 +418,9 @@ export function Header({ variant = 'default' }: HeaderProps) {
               onChange={(e) => setLanguage(e.target.value as Language)}
               className="bg-white/10 text-white border border-white/20 rounded-md px-2 py-0.5 text-xs font-medium focus:outline-none focus:border-[#F4A340] cursor-pointer"
             >
-              <option value="en" className="text-[#1F2937] bg-white">English</option>
-              <option value="hi" className="text-[#1F2937] bg-white">हिंदी</option>
-              <option value="mr" className="text-[#1F2937] bg-white">मराठी</option>
+              {LANGUAGE_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value} className="text-[#1F2937] bg-white">{option.label}</option>
+              ))}
             </select>
           </div>
         </div>
@@ -437,7 +438,7 @@ export function Header({ variant = 'default' }: HeaderProps) {
             <BrandLogo size={38} />
             <div className="leading-tight whitespace-nowrap">
               <div className="font-extrabold text-[18px] text-[#12365A] dark:text-dark-on-surface tracking-tight">
-                Scheme<span className="text-[#0F766E] dark:text-dark-secondary-text">Saathi</span>
+                Jan<span className="text-[#0F766E] dark:text-dark-secondary-text">Yojna</span>
               </div>
               <div className="text-[9.5px] font-semibold text-[#64748B] dark:text-dark-on-surface-muted tracking-[0.07em] uppercase">
                 {variant === 'citizen' ? t.header.citizenPortalTagline : t.auth.brandTagline}

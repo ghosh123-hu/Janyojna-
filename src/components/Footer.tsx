@@ -121,7 +121,7 @@ export function Footer({ variant = 'full' }: FooterProps) {
       <div className="ss-tricolor-hairline h-[3px] w-full" aria-hidden="true" />
       <div className="max-w-[1440px] mx-auto px-4 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Column 1: About SchemeSaathi */}
+          {/* Column 1: About JanYojna */}
           <div>
             <button
               type="button"
@@ -130,7 +130,7 @@ export function Footer({ variant = 'full' }: FooterProps) {
             >
               <BrandLogo size={38} />
               <div>
-                <div className="font-extrabold text-lg leading-tight text-white">SchemeSaathi</div>
+                <div className="font-extrabold text-lg leading-tight text-white">JanYojna</div>
                 <div className="text-[11px] text-[#94A3B8] tracking-wide">{t.footer.brandSub}</div>
               </div>
             </button>

@@ -646,3 +646,29 @@ Create `.env.local` for local development (never commit secrets):
 - **Repository License**: No root `LICENSE` file is currently included in this repository.
 - **Dataset Attribution**: Primary scheme catalog (`4,692` normalized records from `4,693` raw entries; snapshot date `05 Jul 2026`) sourced from **SmartDuke Technologies** (*Indian Government Schemes 2025* on Hugging Face) under **Creative Commons Attribution 4.0 (CC BY 4.0)**.
 - **Portal Disclaimer**: SchemeSaathi is an independent citizen informational platform and is not affiliated with the Government of India or any State Government.
+# Scheme translations
+
+English is the source language. Hindi and Marathi scheme text is stored in
+`data/scheme-translations-cache.json` and can also be served from the
+`scheme_translations` table. UI labels live in `src/i18n/translations.ts`.
+Language preferences are saved in browser storage.
+
+To generate missing full scheme translations, configure `GEMINI_API_KEY` and
+run the following with the application stopped so the cache has a single writer:
+
+```sh
+npm run localize:schemes -- --language=both --offset=0 --limit=10
+```
+
+Omit `--limit` to process the entire local dataset. Use `--language=hi` or
+`--language=mr` for one language. Matching source hashes are reused on reruns;
+the command stops on an error. Generation uses the configured provider and may
+incur usage charges. Review generated eligibility conditions, amounts and
+application instructions against the English source before publishing.
+
+Localization unit checks:
+
+```sh
+node --import tsx --test src/i18n/localization.test.ts
+```
+

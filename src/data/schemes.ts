@@ -227,7 +227,7 @@ export const OFFICIAL_RESOURCES = [
     url: 'https://www.india.gov.in/',
   },
   {
-    name: 'SchemeSaathi Application Guide',
+    name: 'JanYojna Application Guide',
     description: 'Step-by-step official application guidance & checklists',
     url: '#/guidance',
   },
@@ -245,8 +245,8 @@ export const OFFICIAL_RESOURCES = [
 
 export const FAQ_ITEMS = [
   {
-    q: 'Is SchemeSaathi a government website?',
-    a: 'No. SchemeSaathi is an independent informational platform prototype created to help citizens discover schemes more easily. It is not affiliated with or operated by the Government of India.',
+    q: 'Is JanYojna a government website?',
+    a: 'No. JanYojna is an independent informational platform prototype created to help citizens discover schemes more easily. It is not affiliated with or operated by the Government of India.',
   },
   {
     q: 'How are schemes recommended?',
@@ -262,7 +262,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Can I use the platform in Hindi or Marathi?',
-    a: 'Yes. Use the language selector in the top utility bar or inside the SchemeSaathi AI Assistant to switch between English, हिंदी (Hindi), and मराठी (Marathi).',
+    a: 'Yes. Use the language selector in the top utility bar or inside the JanYojna AI Assistant to switch between English, हिंदी (Hindi), and मराठी (Marathi).',
   },
 ];
 

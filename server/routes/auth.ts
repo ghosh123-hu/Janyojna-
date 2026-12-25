@@ -116,9 +116,9 @@ router.post('/register', requireSupabaseConfigured, async (req, res) => {
     }
 
     if (!isSmtpConfigured()) {
+      console.error('[auth] Registration OTP request rejected: SMTP is not configured on the server.');
       res.status(503).json({
-        error:
-          'Email OTP verification is not configured on the server yet. Add GMAIL_USER and GMAIL_APP_PASSWORD under Settings -> Secrets.',
+        error: 'Unable to send OTP. Please try again.',
         code: 'SMTP_NOT_CONFIGURED',
       });
       return;
@@ -173,7 +173,7 @@ router.post('/register', requireSupabaseConfigured, async (req, res) => {
       maskedEmail: challenge.maskedEmail,
       expiresInSeconds: challenge.expiresInSeconds,
       resendCooldownSeconds: challenge.resendCooldownSeconds,
-      message: `We sent a 6-digit verification OTP to ${challenge.maskedEmail}. Enter it within 5 minutes to activate your account.`,
+      message: 'OTP sent to your registered email address.',
     });
   } catch {
     res.status(500).json({ error: 'Unable to initiate registration right now.' });
@@ -201,9 +201,9 @@ router.post('/login', requireSupabaseConfigured, async (req, res) => {
     }
 
     if (!isSmtpConfigured()) {
+      console.error('[auth] Login OTP request rejected: SMTP is not configured on the server.');
       res.status(503).json({
-        error:
-          'Email OTP verification is required to sign in, but Gmail SMTP is not configured on the server. Add GMAIL_USER and GMAIL_APP_PASSWORD under Settings -> Secrets.',
+        error: 'Unable to send OTP. Please try again.',
         code: 'SMTP_NOT_CONFIGURED',
       });
       return;
@@ -291,7 +291,7 @@ router.post('/login', requireSupabaseConfigured, async (req, res) => {
       maskedEmail: challenge.maskedEmail,
       expiresInSeconds: challenge.expiresInSeconds,
       resendCooldownSeconds: challenge.resendCooldownSeconds,
-      message: `We sent a 6-digit login verification code to ${challenge.maskedEmail}. Enter it within 5 minutes to sign in.`,
+      message: 'OTP sent to your registered email address.',
     });
   } catch {
     res.status(500).json({ error: 'Unable to sign in right now.' });
@@ -545,9 +545,9 @@ router.post('/resend-otp', requireSupabaseConfigured, async (req, res) => {
     }
 
     if (!isSmtpConfigured()) {
+      console.error('[auth] Resend OTP request rejected: SMTP is not configured on the server.');
       res.status(503).json({
-        error:
-          'Email verification service is not configured on the server. Add GMAIL_USER and GMAIL_APP_PASSWORD under Settings -> Secrets.',
+        error: 'Unable to send OTP. Please try again.',
         code: 'SMTP_NOT_CONFIGURED',
       });
       return;
@@ -604,7 +604,7 @@ router.post('/resend-otp', requireSupabaseConfigured, async (req, res) => {
       expiresInSeconds: resend.expiresInSeconds,
       resendCooldownSeconds: resend.resendCooldownSeconds,
       resendsRemaining: resend.resendsRemaining,
-      message: `A new 6-digit verification code has been sent to ${resend.maskedEmail}.`,
+      message: 'OTP sent to your registered email address.',
     });
   } catch {
     res.status(500).json({ error: 'Unable to resend OTP right now.' });

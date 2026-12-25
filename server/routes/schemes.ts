@@ -586,8 +586,11 @@ router.get('/schemes', optionalAuth, async (req, res) => {
       if (search) {
         const cleanSearch = sanitizeOrSearchTerm(search);
         if (cleanSearch) {
+          const localizedIds = schemeTranslator.findLocalizedSearchIds(language, search)
+            .filter(id => /^[a-zA-Z0-9_-]+$/.test(id));
+          const idFilter = localizedIds.length ? `,id.in.(${localizedIds.join(',')})` : '';
           q = q.or(
-            `name.ilike.%${cleanSearch}%,description.ilike.%${cleanSearch}%,department.ilike.%${cleanSearch}%,category.ilike.%${cleanSearch}%`,
+            `name.ilike.%${cleanSearch}%,description.ilike.%${cleanSearch}%,department.ilike.%${cleanSearch}%,category.ilike.%${cleanSearch}%${idFilter}`,
           );
         }
       }
@@ -636,7 +639,7 @@ router.get('/schemes', optionalAuth, async (req, res) => {
           if (language !== 'en' && rawSchemes.length > 0) {
             const trRes = await schemeTranslator.translateSchemes(rawSchemes, language, {
               tier: 'summary',
-              maxGenerate: Math.min(rawSchemes.length, 24),
+              cacheOnly: true,
             });
             schemes = trRes.schemes;
             translationStatus = trRes.status;
@@ -676,6 +679,7 @@ router.get('/schemes', optionalAuth, async (req, res) => {
   try {
     const result = queryLocalSchemes({
       search,
+      localizedSearchIds: schemeTranslator.findLocalizedSearchIds(language, search),
       category,
       level,
       state,
@@ -703,7 +707,7 @@ router.get('/schemes', optionalAuth, async (req, res) => {
     if (language !== 'en' && schemes.length > 0) {
       const trRes = await schemeTranslator.translateSchemes(schemes, language, {
         tier: 'summary',
-        maxGenerate: Math.min(schemes.length, 24),
+        cacheOnly: true,
       });
       schemes = trRes.schemes;
       translationStatus = trRes.status;
@@ -749,7 +753,7 @@ router.get('/schemes/:id', optionalAuth, async (req, res) => {
         const rawScheme = mapSchemeRowToClient(byId as Record<string, unknown>) as unknown as Scheme;
         const trRes = await schemeTranslator.translateSchemes([rawScheme], language, {
           tier: 'full',
-          maxGenerate: 1,
+          cacheOnly: true,
         });
         res.json({
           scheme: trRes.schemes[0],
@@ -767,7 +771,7 @@ router.get('/schemes/:id', optionalAuth, async (req, res) => {
           const rawScheme = mapSchemeRowToClient(bySlug as Record<string, unknown>) as unknown as Scheme;
           const trRes = await schemeTranslator.translateSchemes([rawScheme], language, {
             tier: 'full',
-            maxGenerate: 1,
+            cacheOnly: true,
           });
           res.json({
             scheme: trRes.schemes[0],
@@ -789,7 +793,7 @@ router.get('/schemes/:id', optionalAuth, async (req, res) => {
     if (scheme) {
       const trRes = await schemeTranslator.translateSchemes([scheme], language, {
         tier: 'full',
-        maxGenerate: 1,
+        cacheOnly: true,
       });
       res.json({
         scheme: trRes.schemes[0],

@@ -20,9 +20,9 @@ export function getSmtpConfig(): SmtpConfig | null {
 
   const host = (process.env.SMTP_HOST || 'smtp.gmail.com').trim() || 'smtp.gmail.com';
   const rawPort = Number(process.env.SMTP_PORT || 465);
-  const port = Number.isFinite(rawPort) && rawPort > 0 ? rawPort : 465;
+  const port = Number.isFinite(rawPort) && rawPort > 0 && rawPort <= 65535 ? rawPort : 465;
   const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE.toLowerCase() === 'true' : port === 465;
-  const fromName = (process.env.SMTP_FROM_NAME || 'SchemeSaathi').trim() || 'SchemeSaathi';
+  const fromName = (process.env.SMTP_FROM_NAME || 'JanYojna').trim() || 'JanYojna';
 
   return {
     host,
@@ -64,18 +64,18 @@ export function buildOtpEmailHtml({
   const safeName = escapeHtml((recipientName || '').trim() || 'Citizen');
   const safeOtp = escapeHtml(otp.trim());
   const actionHeading =
-    purpose === 'signup' ? 'Complete Your SchemeSaathi Registration' : 'Sign In Verification Code';
+    purpose === 'signup' ? 'Complete Your JanYojna Registration' : 'Sign In Verification Code';
   const actionSummary =
     purpose === 'signup'
-      ? 'Use the one-time verification code below to verify your email address and activate your SchemeSaathi citizen account.'
-      : 'Use the one-time verification code below to verify your identity and complete your sign-in to SchemeSaathi.';
+      ? 'Use the one-time verification code below to verify your email address and activate your JanYojna citizen account.'
+      : 'Use the one-time verification code below to verify your identity and complete your sign-in to JanYojna.';
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(actionHeading)} - SchemeSaathi</title>
+  <title>${escapeHtml(actionHeading)} - JanYojna</title>
 </head>
 <body style="margin:0;padding:0;background-color:#F4F6FA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#172133;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F4F6FA;padding:24px 12px;">
@@ -88,7 +88,7 @@ export function buildOtpEmailHtml({
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td>
-                    <div style="font-size:20px;font-weight:800;color:#FFFFFF;letter-spacing:0.2px;">SchemeSaathi</div>
+                    <div style="font-size:20px;font-weight:800;color:#FFFFFF;letter-spacing:0.2px;">JanYojna</div>
                     <div style="font-size:12px;color:#D6E2F0;margin-top:3px;">Government Scheme Discovery &amp; Citizen Verification</div>
                   </td>
                   <td align="right" valign="middle">
@@ -134,7 +134,7 @@ export function buildOtpEmailHtml({
               <!-- Security Warning -->
               <div style="background-color:#FEF2F2;border:1px solid #FECACA;padding:12px 14px;border-radius:6px;margin:0 0 8px 0;">
                 <p style="margin:0;font-size:12px;line-height:1.55;color:#7F1D1D;">
-                  <strong>Security Warning:</strong> Never share this OTP with anyone, including anyone claiming to represent SchemeSaathi or a government office. If you did not request this code, ignore this email and change your password immediately.
+                  <strong>Security Warning:</strong> Never share this OTP with anyone, including anyone claiming to represent JanYojna or a government office. If you did not request this code, ignore this email and change your password immediately.
                 </p>
               </div>
             </td>
@@ -144,7 +144,7 @@ export function buildOtpEmailHtml({
           <tr>
             <td style="background-color:#F8FAFD;padding:16px 28px;border-top:1px solid #E5ECF3;">
               <p style="margin:0;font-size:11px;line-height:1.5;color:#64748B;">
-                This is an automated security email sent by <strong>SchemeSaathi</strong>. Please do not reply directly to this message.
+                This is an automated security email sent by <strong>JanYojna</strong>. Please do not reply directly to this message.
               </p>
             </td>
           </tr>
@@ -165,22 +165,32 @@ export function buildOtpEmailText({
   const safeName = (recipientName || '').trim() || 'Citizen';
   const title =
     purpose === 'signup'
-      ? 'Complete Your SchemeSaathi Registration'
-      : 'SchemeSaathi Sign-In Verification';
+      ? 'Complete Your JanYojna Registration'
+      : 'JanYojna Sign-In Verification';
 
   return [
     title,
     '',
     `Hello ${safeName},`,
     '',
-    `Your 6-digit SchemeSaathi verification code is: ${otp}`,
+    `Your 6-digit JanYojna verification code is: ${otp}`,
     '',
     `This code is valid for ${expiresMinutes} minutes and can only be used once.`,
     '',
     'Security Warning: Never share this code with anyone. If you did not request this verification, please ignore this email.',
     '',
-    '- SchemeSaathi Security Team',
+    '- JanYojna Security Team',
   ].join('\n');
+}
+
+const OTP_DELIVERY_ERROR = 'Unable to send OTP. Please try again.';
+
+function sanitizeErrorForLog(value: unknown, secrets: string[]): string {
+  let text = typeof value === 'string' ? value : '';
+  for (const secret of secrets) {
+    if (secret) text = text.split(secret).join('[REDACTED]');
+  }
+  return text.replace(/[\r\n\t]+/g, ' ').slice(0, 300);
 }
 
 export async function sendOtpEmail(params: {
@@ -192,24 +202,25 @@ export async function sendOtpEmail(params: {
 }): Promise<{ ok: true; messageId: string } | { ok: false; code: 'SMTP_NOT_CONFIGURED' | 'EMAIL_DELIVERY_FAILED'; error: string }> {
   const config = getSmtpConfig();
   if (!config) {
+    console.error('[mailer] SMTP is not configured: set GMAIL_USER and GMAIL_APP_PASSWORD on the server.');
     return {
       ok: false,
       code: 'SMTP_NOT_CONFIGURED',
-      error:
-        'Email verification service is not configured on the server. Add GMAIL_USER and GMAIL_APP_PASSWORD under Settings -> Secrets.',
+      error: OTP_DELIVERY_ERROR,
     };
   }
 
   const expiresMinutes = params.expiresMinutes ?? 5;
   const subject =
     params.purpose === 'signup'
-      ? 'SchemeSaathi Email Verification Code (Valid for 5 Minutes)'
-      : 'SchemeSaathi Login Verification OTP (Valid for 5 Minutes)';
+      ? 'JanYojna Email Verification Code (Valid for 5 Minutes)'
+      : 'JanYojna Login Verification OTP (Valid for 5 Minutes)';
 
   const transporter = nodemailer.createTransport({
     host: config.host,
     port: config.port,
     secure: config.secure,
+    requireTLS: !config.secure,
     auth: {
       user: config.user,
       pass: config.pass,
@@ -247,15 +258,21 @@ export async function sendOtpEmail(params: {
       messageId: info.messageId || 'sent',
     };
   } catch (err: unknown) {
-    const errObj = err as { code?: string; responseCode?: number };
+    const errObj = err as {
+      name?: string;
+      code?: string;
+      command?: string;
+      responseCode?: number;
+      message?: string;
+    };
+    const safeMessage = sanitizeErrorForLog(errObj?.message, [config.pass, config.user]);
     console.error(
-      `[mailer] Failed to send OTP email (purpose=${params.purpose}, code=${errObj?.code || 'UNKNOWN'}, responseCode=${errObj?.responseCode || 'N/A'})`,
+      `[mailer] OTP email delivery failed (purpose=${params.purpose}, host=${config.host}, port=${config.port}, secure=${config.secure}, name=${errObj?.name || 'Error'}, code=${errObj?.code || 'UNKNOWN'}, command=${errObj?.command || 'N/A'}, responseCode=${errObj?.responseCode ?? 'N/A'}, message=${safeMessage || 'N/A'})`,
     );
     return {
       ok: false,
       code: 'EMAIL_DELIVERY_FAILED',
-      error:
-        'We could not deliver the verification OTP email via Gmail SMTP. Please verify Gmail SMTP settings and try again.',
+      error: OTP_DELIVERY_ERROR,
     };
   } finally {
     transporter.close();

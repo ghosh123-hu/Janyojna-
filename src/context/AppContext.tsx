@@ -17,7 +17,8 @@ import {
   UrlVerificationStatus,
 } from '../types';
 import { INITIAL_NOTIFICATIONS } from '../data/schemes';
-import { getTranslations, TranslationBundle } from '../i18n/translations';
+import { getTranslations, loadTranslations, TranslationBundle } from '../i18n/translations';
+import { readLanguage, saveLanguage } from '../i18n/languagePreference';
 import { normalizeEligibilityStatus } from '../utils/eligibility';
 import { buildHash, parseHashRoute } from '../utils/directoryQuery';
 
@@ -216,12 +217,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [themeToast, setThemeToast] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const schemeCacheRef = useRef<Map<string, { tier: 'summary' | 'full'; scheme: Scheme }>>(new Map());
+  const schemeRequestsRef = useRef(new Map<string, Promise<Scheme | null>>());
+  const schemeRequestRef = useRef(0);
+  const schemeListsRef = useRef(new Map<Language, Scheme[]>());
+  const languageRequestRef = useRef(0);
   const translationNoticeShownRef = useRef<Set<Language>>(new Set());
 
   const [language, setLanguageState] = useState<Language>(() => {
     try {
-      const saved = localStorage.getItem(UI_PREF_KEYS.lang);
-      if (saved === 'hi' || saved === 'mr' || saved === 'en') return saved;
+      return readLanguage(localStorage, UI_PREF_KEYS.lang);
     } catch {}
     return 'en';
   });
@@ -395,21 +399,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const refreshSchemes = useCallback(
     async (tokenOverride?: string | null, roleOverride?: AuthSession['role'], langOverride?: Language) => {
+      const requestId = ++schemeRequestRef.current;
       const targetLang = langOverride ?? language;
       const bundle = getTranslations(targetLang);
-      setSchemesLoading(true);
+      const cachedList = !tokenOverride && roleOverride !== 'admin' && authSession.role !== 'admin'
+        ? schemeListsRef.current.get(targetLang) : undefined;
+      if (cachedList) setSchemes(cachedList);
+      setSchemesLoading(!cachedList);
       setSchemesError(null);
       try {
         const token = tokenOverride ?? accessToken;
         const role = roleOverride ?? authSession.role;
         const baseParams = role === 'admin' && token ? 'includeInactive=true&limit=60' : 'limit=60';
         const url = `/api/schemes?${baseParams}&lang=${encodeURIComponent(targetLang)}`;
-        const [res, metaRes] = await Promise.all([
-          fetch(url, {
+        const res = await fetch(url, {
             headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-          }),
-          fetch('/api/schemes/meta').catch(() => null),
-        ]);
+          });
         const data = (await res.json().catch(() => ({}))) as {
           schemes?: Scheme[];
           meta?: DatasetMeta;
@@ -419,6 +424,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           translationStatus?: string;
           error?: string;
         };
+        if (requestId !== schemeRequestRef.current) return;
         if (!res.ok) {
           setSchemes([]);
           setSchemesError(data.error || bundle.admin.errLoadSchemes);
@@ -426,6 +432,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           return;
         }
         const list = Array.isArray(data.schemes) ? data.schemes : [];
+        if (role !== 'admin') {
+          schemeListsRef.current.set(targetLang, list);
+        }
         list.forEach((s) => {
           const idKey = `${s.id}:${targetLang}`;
           const existing = schemeCacheRef.current.get(idKey);
@@ -443,15 +452,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         if (data.supabaseErrorCode !== undefined) setSupabaseErrorCode(data.supabaseErrorCode);
         if (data.meta) {
           setDatasetMeta(data.meta);
-        } else if (metaRes && metaRes.ok) {
-          const metaJson = (await metaRes.json().catch(() => null)) as DatasetMeta | null;
-          if (metaJson) setDatasetMeta(metaJson);
+        } else {
+          void fetch('/api/schemes/meta').then(r => r.ok ? r.json() : null)
+            .then(meta => { if (meta) setDatasetMeta(meta); }).catch(() => {});
         }
       } catch {
+        if (requestId !== schemeRequestRef.current) return;
         setSchemes([]);
         setSchemesError(bundle.admin.errNetworkLoadSchemes);
       } finally {
-        setSchemesLoading(false);
+        if (requestId === schemeRequestRef.current) setSchemesLoading(false);
       }
     },
     [accessToken, authSession.role, language, showToast],
@@ -460,6 +470,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (prevLangRef.current === language) return;
     prevLangRef.current = language;
+    const cached = schemeListsRef.current.get(language);
+    if (cached && authSession.role !== 'admin') {
+      setSchemes(cached);
+      setSchemesLoading(false);
+      ++schemeRequestRef.current;
+      return;
+    }
+    setSchemes([]);
     void refreshSchemes(accessToken, authSession.role, language);
   }, [language, accessToken, authSession.role, refreshSchemes]);
 
@@ -472,15 +490,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (cached && (cached.tier === 'full' || requestedTier === 'summary')) {
         return cached.scheme;
       }
-      try {
+      const pending = schemeRequestsRef.current.get(cacheKey);
+      if (pending) return pending;
+      const request = (async () => { try {
         const res = await fetch(`/api/schemes/${encodeURIComponent(id)}?lang=${encodeURIComponent(targetLang)}`);
         if (!res.ok) return null;
         const data = (await res.json()) as { scheme?: Scheme; translationStatus?: string };
         if (data.scheme) {
-          schemeCacheRef.current.set(cacheKey, { tier: 'full', scheme: data.scheme });
-          schemeCacheRef.current.set(`${data.scheme.id}:${targetLang}`, { tier: 'full', scheme: data.scheme });
+          if (targetLang === 'en' || data.scheme.translatedLang === targetLang) {
+            schemeCacheRef.current.set(cacheKey, { tier: 'full', scheme: data.scheme });
+            schemeCacheRef.current.set(`${data.scheme.id}:${targetLang}`, { tier: 'full', scheme: data.scheme });
           if (data.scheme.slug) {
             schemeCacheRef.current.set(`${data.scheme.slug}:${targetLang}`, { tier: 'full', scheme: data.scheme });
+          }
           }
           if (targetLang !== 'en' && data.translationStatus === 'missing-api-key' && !translationNoticeShownRef.current.has(targetLang)) {
             translationNoticeShownRef.current.add(targetLang);
@@ -490,7 +512,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return data.scheme || null;
       } catch {
         return null;
-      }
+      } finally {
+        schemeRequestsRef.current.delete(cacheKey);
+      } })();
+      schemeRequestsRef.current.set(cacheKey, request);
+      return request;
     },
     [language, showToast],
   );
@@ -603,11 +629,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [language, showToast]);
 
   const setLanguage = useCallback((lang: Language) => {
-    setLanguageState(lang);
-    try {
-      localStorage.setItem(UI_PREF_KEYS.lang, lang);
-    } catch {}
-  }, []);
+    const request = ++languageRequestRef.current;
+    void loadTranslations(lang).then(() => {
+      if (request !== languageRequestRef.current) return;
+      setLanguageState(lang);
+      try { saveLanguage(localStorage, UI_PREF_KEYS.lang, lang); } catch {}
+    }).catch(() => showToast(getTranslations(language).admin.errNetworkLoadSchemes));
+  }, [language, showToast]);
 
   const adjustFontScale = useCallback((delta: number) => {
     setFontScale((prev) => {

@@ -1,3 +1,4 @@
+import { LANGUAGE_OPTIONS } from '../i18n/languagePreference';
 import React, { useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -247,9 +248,9 @@ export function AdminDashboardPage() {
               aria-label={t.header.selectLanguage}
               className="bg-white/10 text-white border border-white/20 rounded-md px-2 py-1.5 text-xs cursor-pointer"
             >
-              <option value="en" className="text-on-surface bg-surface">English</option>
-              <option value="hi" className="text-on-surface bg-surface">हिंदी</option>
-              <option value="mr" className="text-on-surface bg-surface">मराठी</option>
+              {LANGUAGE_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value} className="text-on-surface bg-surface">{option.label}</option>
+              ))}
             </select>
             <button
               type="button"

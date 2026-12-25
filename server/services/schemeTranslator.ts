@@ -43,6 +43,7 @@ export interface TranslatedSchemeFields {
   overview?: string;
   objectives?: string[];
   benefits?: string | null;
+  benefitFull?: string | null;
   benefitCards?: TranslatedBenefitCard[];
   eligibilityText?: string | null;
   eligibilityGeneral?: string | null;
@@ -106,6 +107,25 @@ function normalizeStringList(arr: unknown, maxItems = 25, maxItemLen = 600): str
 }
 
 export function extractTranslatableInput(scheme: Scheme, tier: TranslationTier): Record<string, unknown> {
+  if (tier === 'full') {
+    // Full translations must receive the complete source, including every
+    // document and step. Summary limits must never truncate eligibility rules.
+    const { id, name, shortName, description, ministry, department, rawCategory,
+      schemeType, applicationMode, beneficiaryTypeRaw, benefitSummary,
+      verificationNote, tags, overview, objectives, benefits, benefitCards,
+      eligibilityText, eligibilityGeneral, eligibilityBullets, criteriaHighlights,
+      exclusions, educationRequirementText, importantConditions, deadline,
+      documents, documentsRequired, applicationSteps, applicationProcess, faqs,
+      extraRuleLabel, extraRuleReq, extraRuleNote } = scheme;
+    return { id, name: scheme.englishName || name, shortName: scheme.englishShortName || shortName,
+      description, ministry, department, rawCategory, schemeType, applicationMode,
+      beneficiaryTypeRaw, benefitSummary, verificationNote, tags, overview, objectives,
+      benefits, benefitFull: scheme.benefitFull, benefitCards, eligibilityText, eligibilityGeneral, eligibilityBullets,
+      criteriaHighlights, exclusions, educationRequirementText, importantConditions,
+      deadline, documents: documents?.map(({ id, name, category, howToObtain }) =>
+        ({ id, name, category, howToObtain })), documentsRequired, applicationSteps,
+      applicationProcess, faqs, extraRuleLabel, extraRuleReq, extraRuleNote };
+  }
   const summaryInput: Record<string, unknown> = {
     id: scheme.id,
     name: normalizeText(scheme.englishName || scheme.name, 400),
@@ -220,6 +240,7 @@ export function applyTranslationToScheme(
     next.objectives = fields.objectives.filter((o) => typeof o === 'string' && o.trim());
   }
   if (fields.benefits && fields.benefits.trim()) next.benefits = fields.benefits.trim();
+  if (fields.benefitFull?.trim()) next.benefitFull = fields.benefitFull.trim();
 
   if (Array.isArray(fields.benefitCards) && fields.benefitCards.length > 0) {
     next.benefitCards = scheme.benefitCards.map((orig, idx) => {
@@ -252,8 +273,8 @@ export function applyTranslationToScheme(
 
   if (Array.isArray(fields.documents) && fields.documents.length > 0 && Array.isArray(scheme.documents)) {
     const byId = new Map(fields.documents.map((d) => [d.id, d]));
-    next.documents = scheme.documents.map((orig, idx) => {
-      const tr = byId.get(orig.id) ?? fields.documents?.[idx];
+    next.documents = scheme.documents.map((orig) => {
+      const tr = byId.get(orig.id);
       if (!tr) return orig;
       return {
         ...orig,
@@ -360,6 +381,7 @@ const FULL_SCHEME_SCHEMA = {
     overview: { type: 'string' },
     objectives: { type: 'array', items: { type: 'string' } },
     benefits: { type: 'string' },
+    benefitFull: { type: 'string' },
     benefitCards: {
       type: 'array',
       items: {
@@ -569,6 +591,21 @@ async function generateFullSchemeWithGemini(
         },
       });
       const parsed = extractJsonObject(interaction.output_text || '') as TranslatedSchemeFields;
+      // Reject incomplete output instead of caching it as a full translation.
+      for (const [key, source] of Object.entries(inputObj)) {
+        if (key === 'id' || source == null || source === '') continue;
+        const translated = (parsed as Record<string, unknown>)[key];
+        if (Array.isArray(source)) {
+          if (source.length && (!Array.isArray(translated) || translated.length !== source.length)) {
+            throw new Error(`Incomplete translation: ${key}`);
+          }
+        } else if (typeof source === 'string' && (typeof translated !== 'string' || !translated.trim())) {
+          throw new Error(`Incomplete translation: ${key}`);
+        }
+      }
+      if (scheme.documents.some(doc => !parsed.documents?.some(item => item.id === doc.id))) {
+        throw new Error('Translation omitted a document ID');
+      }
       const map = new Map<string, TranslatedSchemeFields>();
       map.set(scheme.id, parsed);
       return { fieldsBySchemeId: map, model: cfg.model };
@@ -586,6 +623,7 @@ export interface TranslationGeneratorDeps {
 }
 
 export interface TranslationPersistenceStore {
+  readUpdatedRecords?: () => Promise<CachedTranslationRecord[]>;
   loadAllIntoMemory?: () => Map<string, CachedTranslationRecord>;
   persistRecord?: (record: CachedTranslationRecord) => void;
   fetchSupabaseBatch?: (
@@ -622,6 +660,16 @@ export function createDiskAndSupabaseStore(cacheFilePath = CACHE_FILE_PATH): Tra
   };
 
   return {
+    async readUpdatedRecords() {
+      try {
+        const parsed = JSON.parse(await fs.promises.readFile(cacheFilePath, 'utf8')) as CachedTranslationRecord[];
+        return Array.isArray(parsed) ? parsed.filter(r => r && typeof r.schemeId === 'string' &&
+          (r.language === 'hi' || r.language === 'mr') &&
+          (r.tier === 'full' || r.tier === 'summary') && r.fields && typeof r.sourceHash === 'string') : [];
+      } catch {
+        return [];
+      }
+    },
     loadAllIntoMemory() {
       const map = new Map<string, CachedTranslationRecord>();
       try {
@@ -644,7 +692,7 @@ export function createDiskAndSupabaseStore(cacheFilePath = CACHE_FILE_PATH): Tra
       } catch {
         // Corrupted cache file falls back cleanly to empty
       }
-      pendingRecords = map;
+      pendingRecords = new Map(map);
       return map;
     },
 
@@ -730,6 +778,20 @@ export function createSchemeTranslator(
     ? store.loadAllIntoMemory()
     : new Map();
   const inFlight = new Map<string, Promise<CachedTranslationRecord | null>>();
+  let lastCacheCheck = Date.now();
+  let lastCacheMtime = 0;
+  async function refreshDiskCache() {
+    if (!store.readUpdatedRecords || Date.now() - lastCacheCheck < 5000) return;
+    lastCacheCheck = Date.now();
+    try {
+      const mtime = (await fs.promises.stat(CACHE_FILE_PATH)).mtimeMs;
+      if (mtime === lastCacheMtime) return;
+      lastCacheMtime = mtime;
+      for (const record of await store.readUpdatedRecords()) {
+        memoryCache.set(makeCacheKey(record.schemeId, record.language, record.tier), record);
+      }
+    } catch {}
+  }
 
   function putMemory(record: CachedTranslationRecord) {
     const key = makeCacheKey(record.schemeId, record.language, record.tier);
@@ -771,6 +833,7 @@ export function createSchemeTranslator(
       cacheOnly?: boolean;
     },
   ): Promise<TranslateSchemesResult> {
+    void refreshDiskCache();
     if (language === 'en' || schemes.length === 0) {
       return {
         schemes,
@@ -988,10 +1051,11 @@ export function createSchemeTranslator(
       return applyTranslationToScheme(s, hit.fields, lang, hit.source);
     });
 
+    const unresolvedCount = schemes.length - resolvedMap.size;
     const status: TranslationStatus =
       missingKeyCount > 0 && generatedCount === 0 && resolvedMap.size === 0
         ? 'missing-api-key'
-        : missingKeyCount > 0 || errorCount > 0
+        : missingKeyCount > 0 || errorCount > 0 || unresolvedCount > 0
           ? resolvedMap.size > 0
             ? 'partial'
             : 'error'
@@ -1010,6 +1074,19 @@ export function createSchemeTranslator(
   return {
     translateSchemes,
     getCacheSize: () => memoryCache.size,
+    findLocalizedSearchIds(language: Language, query: string): string[] {
+      if (language === 'en' || !query.trim()) return [];
+      const tokens = query.toLocaleLowerCase().trim().split(/\s+/);
+      const ids = new Set<string>();
+      for (const record of memoryCache.values()) {
+        if (record.language !== language) continue;
+        const f = record.fields;
+        const text = [f.name, f.shortName, f.description, f.department, f.ministry,
+          f.rawCategory, ...(f.tags || [])].filter(Boolean).join(' ').toLocaleLowerCase();
+        if (tokens.every(token => text.includes(token))) ids.add(record.schemeId);
+      }
+      return [...ids];
+    },
   };
 }
 

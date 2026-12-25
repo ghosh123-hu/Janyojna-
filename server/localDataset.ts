@@ -72,6 +72,7 @@ export function getAllLocalSchemes(): Scheme[] {
 }
 
 export interface LocalSchemeQueryParams {
+  localizedSearchIds?: string[];
   search?: string;
   category?: string;
   level?: string; // 'Central' | 'State / UT' | 'State'
@@ -99,6 +100,7 @@ export function queryLocalSchemes(params: LocalSchemeQueryParams) {
   const { schemes, meta } = ensureLoaded();
   const search = (params.search || '').trim().toLowerCase();
   const searchTokens = search ? search.split(/\s+/).filter((tok) => tok.length >= 2) : [];
+  const localizedMatches = new Set(params.localizedSearchIds || []);
   const category = (params.category || '').trim();
   const levelRaw = (params.level || '').trim().toLowerCase();
   const state = (params.state || '').trim();
@@ -195,7 +197,9 @@ export function queryLocalSchemes(params: LocalSchemeQueryParams) {
       (s.isSelected200 ? 30 : 0);
 
     let score = verificationBoost;
-    if (searchTokens.length > 0) {
+    if (searchTokens.length > 0 && localizedMatches.has(s.id)) {
+      score += 50;
+    } else if (searchTokens.length > 0) {
       const nameLower = s.name.toLowerCase();
       const hay = `${nameLower} ${s.shortName.toLowerCase()} ${(s.ministry || '').toLowerCase()} ${s.department.toLowerCase()} ${s.state.toLowerCase()} ${s.category.toLowerCase()} ${(s.rawCategory || '').toLowerCase()} ${s.description.toLowerCase()} ${s.tags.join(' ').toLowerCase()} ${(s.beneficiaryTypeRaw || '').toLowerCase()}`;
       let allMatch = true;

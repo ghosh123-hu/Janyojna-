@@ -3,6 +3,7 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
+import { loadTranslations } from './src/i18n/translations.ts';
 import { GoogleGenAI } from '@google/genai';
 import { getPublicSupabaseConfig, getSupabaseEnvStatus, probeSupabaseHealth } from './server/supabase.ts';
 import authRoutes from './server/routes/auth.ts';
@@ -15,6 +16,8 @@ import {
   searchRelevantSchemesForPrompt,
   warmLocalDataset,
 } from './server/localDataset.ts';
+
+await Promise.all(['en', 'hi', 'mr'].map(lang => loadTranslations(lang as 'en' | 'hi' | 'mr')));
 
 // Load local env files without overriding runtime-injected platform secrets
 for (const envFile of ['.env.local', '.env']) {

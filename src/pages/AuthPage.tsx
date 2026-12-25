@@ -1,3 +1,4 @@
+import { LANGUAGE_OPTIONS } from '../i18n/languagePreference';
 import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
@@ -442,9 +443,9 @@ export function AuthPage() {
               aria-label={t.header.selectLanguage}
               className="bg-white/10 hover:bg-white/15 text-white border border-white/20 rounded-md px-2.5 py-1 text-xs cursor-pointer transition-colors"
             >
-              <option value="en" className="text-on-surface bg-surface">English</option>
-              <option value="hi" className="text-on-surface bg-surface">हिंदी</option>
-              <option value="mr" className="text-on-surface bg-surface">मराठी</option>
+              {LANGUAGE_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value} className="text-on-surface bg-surface">{option.label}</option>
+              ))}
             </select>
             <button
               type="button"
@@ -481,7 +482,7 @@ export function AuthPage() {
               <BrandLogo size={46} className="shrink-0 shadow-md" />
               <div>
                 <div className="text-xl font-extrabold tracking-tight text-white leading-tight">
-                  SchemeSaathi
+                  JanYojna
                 </div>
                 <div className="text-xs text-[#A9E4D7] font-medium tracking-wide mt-0.5">
                   {t.auth.brandTagline}
@@ -550,7 +551,7 @@ export function AuthPage() {
               <BrandLogo size={40} className="shrink-0" />
               <div className="text-left">
                 <div className="text-lg font-extrabold tracking-tight text-[#102B46] dark:text-white leading-none">
-                  SchemeSaathi
+                  JanYojna
                 </div>
                 <div className="text-[11px] font-medium text-[#0F887B] dark:text-[#8FE0CA] mt-1">
                   {t.auth.brandTagline}

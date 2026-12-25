@@ -1,3 +1,4 @@
+import { LANGUAGE_OPTIONS } from '../i18n/languagePreference';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
@@ -286,9 +287,9 @@ export function AiAssistant() {
               aria-label={t.assistant.languageSelectLabel}
               className="bg-white/10 text-white border border-white/25 rounded px-1.5 py-1 text-[11px] cursor-pointer"
             >
-              <option value="en" className="text-on-surface bg-surface">EN</option>
-              <option value="hi" className="text-on-surface bg-surface">हिं</option>
-              <option value="mr" className="text-on-surface bg-surface">मर</option>
+              {LANGUAGE_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value} className="text-on-surface bg-surface">{option.label}</option>
+              ))}
             </select>
             <button
               type="button"
