@@ -13,6 +13,7 @@ import { useApp } from '../context/AppContext';
 import { SchemeSearchPicker } from '../components/SchemeSearchPicker';
 import { getOfficialWebsiteInfo, getVerifiedApplyInfo } from '../utils/schemeLinks';
 import { Scheme } from '../types';
+import { OfficialWebsiteLink } from '../components/OfficialWebsiteLink';
 
 export function DocumentChecklistPage() {
   const {
@@ -190,7 +191,9 @@ export function DocumentChecklistPage() {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 pt-3 mt-3 border-t border-outline dark:border-dark-outline text-xs text-on-surface-muted dark:text-dark-on-surface-muted">
               <div className="flex flex-wrap items-center gap-3">
-                {linkUrl && linkDomain ? (
+                {officialInfo.isAvailable ? (
+                  <OfficialWebsiteLink info={officialInfo} language={language} />
+                ) : linkUrl && linkDomain ? (
                   <a
                     href={linkUrl}
                     target="_blank"

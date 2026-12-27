@@ -20,6 +20,7 @@ import {
 import { translateValue } from '../i18n/translations';
 import type { AllSchemesQuery, Scheme } from '../types';
 import { getOfficialWebsiteInfo, getVerifiedApplyInfo } from '../utils/schemeLinks';
+import { OfficialWebsiteLink } from '../components/OfficialWebsiteLink';
 
 const PAGE_SIZE = 24;
 
@@ -657,6 +658,12 @@ export function AllSchemesPage() {
                               </span>
                             )}
                           </div>
+
+                          {officialInfo.isAvailable && (
+                            <div className="mb-2">
+                              <OfficialWebsiteLink info={officialInfo} language={language} />
+                            </div>
+                          )}
 
                           <div className="flex items-center gap-2.5 pt-3.5 border-t border-[#E2E8F0] dark:border-dark-outline">
                             <button

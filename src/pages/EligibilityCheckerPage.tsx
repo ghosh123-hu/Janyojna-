@@ -16,6 +16,7 @@ import { SchemeSearchPicker } from '../components/SchemeSearchPicker';
 import { evaluateEligibility } from '../utils/eligibility';
 import { getOfficialWebsiteInfo, getVerifiedApplyInfo } from '../utils/schemeLinks';
 import { RuleStatus, Scheme } from '../types';
+import { OfficialWebsiteLink } from '../components/OfficialWebsiteLink';
 
 export function EligibilityCheckerPage() {
   const {
@@ -308,6 +309,9 @@ export function EligibilityCheckerPage() {
                 const officialInfo = getOfficialWebsiteInfo(scheme);
                 const linkUrl = officialInfo.url || applyInfo.url;
                 const linkDomain = officialInfo.domain || applyInfo.domain;
+                if (officialInfo.isAvailable) {
+                  return <OfficialWebsiteLink info={officialInfo} language={language} />;
+                }
                 if (!linkUrl || !linkDomain) {
                   return (
                     <span className="font-mono text-xs text-on-surface-muted dark:text-dark-on-surface-muted">

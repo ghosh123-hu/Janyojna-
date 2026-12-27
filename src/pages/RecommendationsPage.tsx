@@ -27,6 +27,7 @@ import {
   getVerifiedApplyInfo,
 } from '../utils/schemeLinks';
 import { EligibilityAssessment, EligibilityStatus, Scheme } from '../types';
+import { OfficialWebsiteLink } from '../components/OfficialWebsiteLink';
 
 type FilterTab = 'all' | EligibilityStatus;
 
@@ -419,16 +420,8 @@ export function RecommendationsPage() {
                   {/* Card Footer */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                     <div className="text-xs text-on-surface-muted dark:text-dark-on-surface-muted flex flex-wrap items-center gap-2.5">
-                      {officialInfo.isAvailable && officialInfo.url && officialInfo.domain ? (
-                        <a
-                          href={officialInfo.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-secondary dark:text-dark-secondary-text hover:underline"
-                        >
-                          <span>{t.recommendations.officialWebsitePrefix} {officialInfo.domain}</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
+                      {officialInfo.isAvailable ? (
+                        <OfficialWebsiteLink info={officialInfo} language={language} />
                       ) : (
                         <span>
                           {t.common.source}: {getOfficialUnavailableText(officialInfo, language)}

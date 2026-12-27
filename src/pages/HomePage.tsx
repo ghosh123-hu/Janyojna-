@@ -30,6 +30,7 @@ import {
 import { translateValue } from '../i18n/translations';
 import { Scheme } from '../types';
 import { getOfficialWebsiteInfo, getVerifiedApplyInfo } from '../utils/schemeLinks';
+import { OfficialWebsiteLink } from '../components/OfficialWebsiteLink';
 
 const MODI_PORTRAIT_PATH = '/assets/aistudio/image_0fa5c310.png';
 
@@ -472,6 +473,12 @@ export function HomePage() {
                           <span className="text-[#64748B]">{t.home.catalogEntry}</span>
                         )}
                       </div>
+
+                      {officialInfo.isAvailable && (
+                        <div>
+                          <OfficialWebsiteLink info={officialInfo} language={language} />
+                        </div>
+                      )}
 
                       <div className="flex items-center gap-2">
                         <button
