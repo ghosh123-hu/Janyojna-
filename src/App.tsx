@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
+import { getTranslations } from './i18n/translations';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { AiAssistant } from './components/AiAssistant';
@@ -16,7 +17,8 @@ const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage').then(
 const AuthPage = lazy(() => import('./pages/AuthPage').then(m => ({ default: m.AuthPage })));
 
 function PageLoading() {
-  return <div role="status" aria-label="Loading page" className="min-h-[45vh] flex items-center justify-center"><span className="h-8 w-8 rounded-full border-2 border-current border-r-transparent animate-spin motion-reduce:animate-none" /></div>;
+  const { language } = useApp();
+  return <div role="status" aria-label={getTranslations(language).common.loading} className="min-h-[45vh] flex items-center justify-center"><span className="h-8 w-8 rounded-full border-2 border-current border-r-transparent animate-spin motion-reduce:animate-none" /></div>;
 }
 
 function AppShell() {

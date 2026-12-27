@@ -7,6 +7,7 @@ import {
 } from '../supabase.ts';
 import { requireAuth, requireSupabaseConfigured } from '../middleware/auth.ts';
 import { mapProfileRowToClient } from '../mappers.ts';
+import { requestLanguage } from '../services/localize.ts';
 import { isSmtpConfigured, sendOtpEmail, type OtpPurpose } from '../services/mailer.ts';
 import { otpManager } from '../services/otpStore.ts';
 
@@ -141,6 +142,7 @@ router.post('/register', requireSupabaseConfigured, async (req, res) => {
     }
 
     const mailResult = await sendOtpEmail({
+      language: requestLanguage(req.get('x-app-language')),
       to: email,
       recipientName: name,
       otp: challenge.otp,
@@ -259,6 +261,7 @@ router.post('/login', requireSupabaseConfigured, async (req, res) => {
     }
 
     const mailResult = await sendOtpEmail({
+      language: requestLanguage(req.get('x-app-language')),
       to: email,
       recipientName: displayName,
       otp: challenge.otp,
@@ -572,6 +575,7 @@ router.post('/resend-otp', requireSupabaseConfigured, async (req, res) => {
     }
 
     const mailResult = await sendOtpEmail({
+      language: requestLanguage(req.get('x-app-language')),
       to: email,
       recipientName: email.split('@')[0] || 'Citizen',
       otp: resend.otp,

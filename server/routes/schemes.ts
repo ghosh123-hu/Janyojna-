@@ -29,6 +29,9 @@ import type { CitizenProfile, EligibilityStatus, Language, Scheme } from '../../
 
 const router = Router();
 
+// Cap on new translations per list request; the rest fill in on later requests.
+const LIST_GENERATE_LIMIT = 24;
+
 function parseLanguageParam(raw: unknown): Language {
   return raw === 'hi' || raw === 'mr' ? raw : 'en';
 }
@@ -639,7 +642,7 @@ router.get('/schemes', optionalAuth, async (req, res) => {
           if (language !== 'en' && rawSchemes.length > 0) {
             const trRes = await schemeTranslator.translateSchemes(rawSchemes, language, {
               tier: 'summary',
-              cacheOnly: true,
+              maxGenerate: LIST_GENERATE_LIMIT,
             });
             schemes = trRes.schemes;
             translationStatus = trRes.status;
@@ -707,7 +710,7 @@ router.get('/schemes', optionalAuth, async (req, res) => {
     if (language !== 'en' && schemes.length > 0) {
       const trRes = await schemeTranslator.translateSchemes(schemes, language, {
         tier: 'summary',
-        cacheOnly: true,
+        maxGenerate: LIST_GENERATE_LIMIT,
       });
       schemes = trRes.schemes;
       translationStatus = trRes.status;
@@ -753,7 +756,6 @@ router.get('/schemes/:id', optionalAuth, async (req, res) => {
         const rawScheme = mapSchemeRowToClient(byId as Record<string, unknown>) as unknown as Scheme;
         const trRes = await schemeTranslator.translateSchemes([rawScheme], language, {
           tier: 'full',
-          cacheOnly: true,
         });
         res.json({
           scheme: trRes.schemes[0],
@@ -771,7 +773,6 @@ router.get('/schemes/:id', optionalAuth, async (req, res) => {
           const rawScheme = mapSchemeRowToClient(bySlug as Record<string, unknown>) as unknown as Scheme;
           const trRes = await schemeTranslator.translateSchemes([rawScheme], language, {
             tier: 'full',
-            cacheOnly: true,
           });
           res.json({
             scheme: trRes.schemes[0],
@@ -793,7 +794,6 @@ router.get('/schemes/:id', optionalAuth, async (req, res) => {
     if (scheme) {
       const trRes = await schemeTranslator.translateSchemes([scheme], language, {
         tier: 'full',
-        cacheOnly: true,
       });
       res.json({
         scheme: trRes.schemes[0],

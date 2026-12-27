@@ -442,9 +442,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             schemeCacheRef.current.set(idKey, { tier: 'summary', scheme: s });
           }
         });
-        if (targetLang !== 'en' && data.translationStatus === 'missing-api-key' && !translationNoticeShownRef.current.has(targetLang)) {
+        if (targetLang !== 'en' && data.translationStatus && data.translationStatus !== 'ok' && !translationNoticeShownRef.current.has(targetLang)) {
           translationNoticeShownRef.current.add(targetLang);
-          showToast(bundle.common.translationKeyHint);
+          showToast(data.translationStatus === 'missing-api-key' ? bundle.common.translationKeyHint : bundle.common.translationFailed);
         }
         setSchemes(list);
         if (data.dataSource) setDataSource(data.dataSource);
@@ -504,9 +504,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             schemeCacheRef.current.set(`${data.scheme.slug}:${targetLang}`, { tier: 'full', scheme: data.scheme });
           }
           }
-          if (targetLang !== 'en' && data.translationStatus === 'missing-api-key' && !translationNoticeShownRef.current.has(targetLang)) {
+          if (targetLang !== 'en' && data.translationStatus && data.translationStatus !== 'ok' && !translationNoticeShownRef.current.has(targetLang)) {
             translationNoticeShownRef.current.add(targetLang);
-            showToast(getTranslations(targetLang).common.translationKeyHint);
+            const copy = getTranslations(targetLang).common;
+            showToast(data.translationStatus === 'missing-api-key' ? copy.translationKeyHint : copy.translationFailed);
           }
         }
         return data.scheme || null;
