@@ -39,6 +39,10 @@ export function buildAllSchemesQueryString(query?: AllSchemesQuery): string {
   return str ? `?${str}` : '';
 }
 
+function decodeRouteSegment(value: string): string {
+  try { return decodeURIComponent(value); } catch { return value; }
+}
+
 export function parseHashRoute(hashInput?: string): RouteState {
   const sourceHash =
     typeof hashInput === 'string'
@@ -65,7 +69,7 @@ export function parseHashRoute(hashInput?: string): RouteState {
     case 'schemes': {
       const explicitId = second || params.get('scheme') || undefined;
       if (explicitId) {
-        return { page: 'scheme-details', schemeId: decodeURIComponent(explicitId) };
+        return { page: 'scheme-details', schemeId: decodeRouteSegment(explicitId) };
       }
       return {
         page: 'all-schemes',
@@ -73,11 +77,11 @@ export function parseHashRoute(hashInput?: string): RouteState {
       };
     }
     case 'eligibility':
-      return { page: 'eligibility', schemeId: second || params.get('scheme') || undefined };
+      return { page: 'eligibility', schemeId: second ? decodeRouteSegment(second) : params.get('scheme') || undefined };
     case 'documents':
-      return { page: 'documents', schemeId: second || params.get('scheme') || undefined };
+      return { page: 'documents', schemeId: second ? decodeRouteSegment(second) : params.get('scheme') || undefined };
     case 'guidance':
-      return { page: 'guidance', schemeId: second || params.get('scheme') || undefined };
+      return { page: 'guidance', schemeId: second ? decodeRouteSegment(second) : params.get('scheme') || undefined };
     case 'dashboard':
       return { page: 'dashboard', tab: params.get('tab') || 'overview' };
     case 'admin':

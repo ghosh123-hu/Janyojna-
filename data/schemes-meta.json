@@ -5,8 +5,8 @@
   "flaggedForReviewCount": 2255,
   "centralCount": 684,
   "stateCount": 4008,
-  "withApplyUrlCount": 4669,
-  "withOfficialUrlCount": 4692,
+  "withApplyUrlCount": 16,
+  "withOfficialUrlCount": 21,
   "structuredAgeCount": 1211,
   "structuredIncomeCount": 778,
   "attribution": {
@@ -163,5 +163,11 @@
       "Farmers": 515,
       "Unemployed Citizens": 12
     }
-  }
+  },
+  "selected200Count": 200,
+  "verifiedOfficialCount": 21,
+  "verifiedApplicationCount": 16,
+  "offlineOnlyCount": 0,
+  "manualReviewCount": 7,
+  "pendingResearchCount": 178
 }

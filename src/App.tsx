@@ -1,29 +1,33 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { AiAssistant } from './components/AiAssistant';
 import { HomePage } from './pages/HomePage';
-import { AllSchemesPage } from './pages/AllSchemesPage';
-import { SchemeFinderPage } from './pages/SchemeFinderPage';
-import { RecommendationsPage } from './pages/RecommendationsPage';
-import { SchemeDetailsPage } from './pages/SchemeDetailsPage';
-import { EligibilityCheckerPage } from './pages/EligibilityCheckerPage';
-import { DocumentChecklistPage } from './pages/DocumentChecklistPage';
-import { ApplicationGuidancePage } from './pages/ApplicationGuidancePage';
-import { CitizenDashboardPage } from './pages/CitizenDashboardPage';
-import { AdminDashboardPage } from './pages/AdminDashboardPage';
-import { AuthPage } from './pages/AuthPage';
+const AllSchemesPage = lazy(() => import('./pages/AllSchemesPage').then(m => ({ default: m.AllSchemesPage })));
+const SchemeFinderPage = lazy(() => import('./pages/SchemeFinderPage').then(m => ({ default: m.SchemeFinderPage })));
+const RecommendationsPage = lazy(() => import('./pages/RecommendationsPage').then(m => ({ default: m.RecommendationsPage })));
+const SchemeDetailsPage = lazy(() => import('./pages/SchemeDetailsPage').then(m => ({ default: m.SchemeDetailsPage })));
+const EligibilityCheckerPage = lazy(() => import('./pages/EligibilityCheckerPage').then(m => ({ default: m.EligibilityCheckerPage })));
+const DocumentChecklistPage = lazy(() => import('./pages/DocumentChecklistPage').then(m => ({ default: m.DocumentChecklistPage })));
+const ApplicationGuidancePage = lazy(() => import('./pages/ApplicationGuidancePage').then(m => ({ default: m.ApplicationGuidancePage })));
+const CitizenDashboardPage = lazy(() => import('./pages/CitizenDashboardPage').then(m => ({ default: m.CitizenDashboardPage })));
+const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
+const AuthPage = lazy(() => import('./pages/AuthPage').then(m => ({ default: m.AuthPage })));
+
+function PageLoading() {
+  return <div role="status" aria-label="Loading page" className="min-h-[45vh] flex items-center justify-center"><span className="h-8 w-8 rounded-full border-2 border-current border-r-transparent animate-spin motion-reduce:animate-none" /></div>;
+}
 
 function AppShell() {
   const { route } = useApp();
 
   if (route.page === 'admin') {
-    return <AdminDashboardPage />;
+    return <Suspense fallback={<PageLoading />}><AdminDashboardPage /></Suspense>;
   }
 
   if (route.page === 'auth') {
-    return <AuthPage />;
+    return <Suspense fallback={<PageLoading />}><AuthPage /></Suspense>;
   }
 
   const renderPage = () => {
@@ -54,7 +58,7 @@ function AppShell() {
   return (
     <div className="min-h-screen flex flex-col bg-surface-subtle dark:bg-dark-surface-subtle text-on-surface dark:text-dark-on-surface">
       <Header variant={route.page === 'dashboard' ? 'citizen' : 'default'} />
-      <div className="flex-1">{renderPage()}</div>
+      <div className="flex-1"><Suspense fallback={<PageLoading />}>{renderPage()}</Suspense></div>
       <Footer variant={route.page === 'home' ? 'full' : 'compact'} />
       <AiAssistant />
     </div>

@@ -239,26 +239,19 @@ export function ApplicationGuidancePage() {
               </a>
             ) : null}
 
-            {officialInfo.isAvailable && officialInfo.url ? (
-              <a
-                href={officialInfo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white/15 border border-white/25 text-white font-semibold text-sm hover:bg-white/25 transition-colors whitespace-nowrap"
-              >
-                <span>{getOfficialWebsiteLabel(language)}</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            ) : (
-              <a
-                href="https://www.india.gov.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-accent text-on-accent font-bold text-sm hover:opacity-95 transition-opacity whitespace-nowrap"
-              >
-                <span>{t.guidance.visitIndiaGov}</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
+            {officialInfo.isAvailable && officialInfo.url && (
+              <div className="flex flex-col gap-1 min-w-0">
+                <a
+                  href={officialInfo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white/15 border border-white/25 text-white font-semibold text-sm hover:bg-white/25 transition-colors"
+                >
+                  <span>{getOfficialWebsiteLabel(language)}</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </a>
+                <span className="text-xs text-white break-all">{officialInfo.url}</span>
+              </div>
             )}
 
             {guidelineInfo.isAvailable && guidelineInfo.url && (

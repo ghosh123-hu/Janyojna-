@@ -250,9 +250,9 @@ export function getGuidelineDocumentInfo(
 }
 
 export function getOfficialWebsiteLabel(language: Language): string {
-  if (language === 'hi') return 'आधिकारिक वेबसाइट';
-  if (language === 'mr') return 'अधिकृत वेबसाइट';
-  return 'Official Website';
+  if (language === 'hi') return 'आधिकारिक वेबसाइट पर जाएँ';
+  if (language === 'mr') return 'अधिकृत संकेतस्थळाला भेट द्या';
+  return 'Visit Official Website';
 }
 
 export function getApplyCtaLabel(info: VerifiedLinkInfo, language: Language): string {

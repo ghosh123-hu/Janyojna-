@@ -24,7 +24,6 @@ import {
   getApplyUnavailableText,
   getGuidanceFallbackLabel,
   getGuidelineDocumentInfo,
-  getOfficialUnavailableText,
   getOfficialWebsiteInfo,
   getOfficialWebsiteLabel,
   getVerifiedApplyInfo,
@@ -597,26 +596,21 @@ export function SchemeDetailsPage() {
                   </div>
                 )}
 
-                {/* Dedicated Official Website Info Link */}
-                {officialInfo.isAvailable && officialInfo.url ? (
-                  <a
-                    href={officialInfo.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-lg border border-outline-strong dark:border-dark-outline-strong bg-surface-subtle dark:bg-dark-surface-container text-primary dark:text-dark-on-surface text-xs font-semibold hover:border-secondary dark:hover:border-dark-secondary-text transition-colors"
-                  >
-                    <span className="inline-flex items-center gap-2 min-w-0">
-                      <Globe className="w-3.5 h-3.5 text-secondary dark:text-dark-secondary-text shrink-0" />
-                      <span className="truncate">{getOfficialWebsiteLabel(language)}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-on-surface-muted dark:text-dark-on-surface-muted shrink-0">
-                      {officialInfo.domain}
-                      <ExternalLink className="w-3 h-3" />
-                    </span>
-                  </a>
-                ) : (
-                  <div className="w-full px-3 py-2 rounded-lg border border-outline dark:border-dark-outline text-center text-[11px] text-on-surface-muted dark:text-dark-on-surface-muted">
-                    {getOfficialWebsiteLabel(language)}: {getOfficialUnavailableText(officialInfo, language)}
+                {officialInfo.isAvailable && officialInfo.url && (
+                  <div className="space-y-1.5">
+                    <a
+                      href={officialInfo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-outline-strong dark:border-dark-outline-strong bg-surface-subtle dark:bg-dark-surface-container text-primary dark:text-dark-on-surface text-sm font-semibold hover:border-secondary dark:hover:border-dark-secondary-text transition-colors"
+                    >
+                      <Globe className="w-4 h-4 text-secondary dark:text-dark-secondary-text shrink-0" aria-hidden="true" />
+                      <span>{getOfficialWebsiteLabel(language)}</span>
+                      <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </a>
+                    <p className="text-[11px] text-center break-all text-on-surface-muted dark:text-dark-on-surface-muted">
+                      {officialInfo.url}
+                    </p>
                   </div>
                 )}
 
