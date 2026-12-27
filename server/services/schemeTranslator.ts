@@ -572,8 +572,9 @@ async function generateFullSchemeWithGemini(
   }. Keep all document IDs unchanged.\n\nINPUT_JSON:\n${JSON.stringify(inputObj)}`;
 
   const candidates: Array<{ model: 'gemini-helium' | 'gemini-3.5-flash-lite'; thinkingLevel?: 'low' }> = [
-    { model: 'gemini-helium', thinkingLevel: 'low' },
+    // Flash-Lite first: a person is waiting on the page, and helium takes minutes on long schemes.
     { model: 'gemini-3.5-flash-lite' },
+    { model: 'gemini-helium', thinkingLevel: 'low' },
   ];
 
   let lastErr: unknown;

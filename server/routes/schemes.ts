@@ -29,8 +29,8 @@ import type { CitizenProfile, EligibilityStatus, Language, Scheme } from '../../
 
 const router = Router();
 
-// Cap on new translations per list request; the rest fill in on later requests.
-const LIST_GENERATE_LIMIT = 24;
+// Cap on new translations per list request; covers the largest page the UI asks for.
+const LIST_GENERATE_LIMIT = 60;
 
 function parseLanguageParam(raw: unknown): Language {
   return raw === 'hi' || raw === 'mr' ? raw : 'en';
