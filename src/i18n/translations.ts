@@ -62,6 +62,7 @@ export interface TranslationBundle {
     breadcrumb: string;
     translatingDetails: string;
     translationKeyHint: string;
+    translationFailed: string;
     originalEnglishPrefix: string;
     previous: string;
     next: string;
@@ -776,6 +777,7 @@ export interface TranslationBundle {
     guidelineUrlLabel: string;
     statusLabel: string;
     saving: string;
+    urlStatus: Record<string, string>;
     officialUrlPendingMeta: string;
     applyPortalVerifiedMeta: string;
     applyStatusPrefix: string;

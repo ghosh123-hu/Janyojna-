@@ -1,4 +1,6 @@
 import nodemailer from 'nodemailer';
+import type { Language } from '../../src/types.ts';
+import emailCopy from '../i18n/email.json' with { type: 'json' };
 
 export type OtpPurpose = 'signup' | 'login';
 
@@ -53,6 +55,7 @@ export interface OtpEmailContentParams {
   otp: string;
   purpose: OtpPurpose;
   expiresMinutes?: number;
+  language?: Language;
 }
 
 export function buildOtpEmailHtml({
@@ -60,18 +63,16 @@ export function buildOtpEmailHtml({
   otp,
   purpose,
   expiresMinutes = 5,
+  language = 'en',
 }: OtpEmailContentParams): string {
-  const safeName = escapeHtml((recipientName || '').trim() || 'Citizen');
+  const copy = emailCopy[language];
+  const safeName = escapeHtml((recipientName || '').trim() || copy.citizen);
   const safeOtp = escapeHtml(otp.trim());
-  const actionHeading =
-    purpose === 'signup' ? 'Complete Your JanYojna Registration' : 'Sign In Verification Code';
-  const actionSummary =
-    purpose === 'signup'
-      ? 'Use the one-time verification code below to verify your email address and activate your JanYojna citizen account.'
-      : 'Use the one-time verification code below to verify your identity and complete your sign-in to JanYojna.';
+  const actionHeading = purpose === 'signup' ? copy.signupHeading : copy.loginHeading;
+  const actionSummary = purpose === 'signup' ? copy.signupSummary : copy.loginSummary;
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${language}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -89,7 +90,7 @@ export function buildOtpEmailHtml({
                 <tr>
                   <td>
                     <div style="font-size:20px;font-weight:800;color:#FFFFFF;letter-spacing:0.2px;">JanYojna</div>
-                    <div style="font-size:12px;color:#D6E2F0;margin-top:3px;">Government Scheme Discovery &amp; Citizen Verification</div>
+                    <div style="font-size:12px;color:#D6E2F0;margin-top:3px;">${escapeHtml(copy.tagline)}</div>
                   </td>
                   <td align="right" valign="middle">
                     <span style="display:inline-block;background-color:rgba(246,148,50,0.18);color:#FDBA74;border:1px solid rgba(246,148,50,0.45);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;">
@@ -108,7 +109,7 @@ export function buildOtpEmailHtml({
                 ${escapeHtml(actionHeading)}
               </h1>
               <p style="margin:0 0 14px 0;font-size:14px;line-height:1.6;color:#2D3A4E;">
-                Hello <strong>${safeName}</strong>,
+                ${copy.hello} <strong>${safeName}</strong>,
               </p>
               <p style="margin:0 0 22px 0;font-size:14px;line-height:1.6;color:#3E4C63;">
                 ${escapeHtml(actionSummary)}
@@ -117,7 +118,7 @@ export function buildOtpEmailHtml({
               <!-- OTP Box -->
               <div style="background-color:#F8FAFD;border:2px dashed #1A3A64;border-radius:10px;padding:20px 16px;text-align:center;margin:0 0 20px 0;">
                 <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4E5E76;margin-bottom:8px;">
-                  Your 6-Digit Verification Code
+                  ${copy.codeLabel}
                 </div>
                 <div style="font-family:'Courier New',Courier,monospace;font-size:34px;font-weight:800;letter-spacing:8px;color:#102338;line-height:1.2;padding-left:8px;">
                   ${safeOtp}
@@ -127,14 +128,14 @@ export function buildOtpEmailHtml({
               <!-- Expiry Notice -->
               <div style="background-color:#FFF8EE;border-left:4px solid #F69432;padding:12px 14px;border-radius:6px;margin:0 0 18px 0;">
                 <p style="margin:0;font-size:13px;line-height:1.5;color:#7C3D0A;">
-                  <strong>Expiry Notice:</strong> This verification code expires in <strong>${expiresMinutes} minutes</strong> and can only be used once.
+                  <strong>${copy.expiryLabel}</strong> ${copy.expiry.replace('{minutes}', `<strong>${copy.minutes.replace('{n}', String(expiresMinutes))}</strong>`)}
                 </p>
               </div>
 
               <!-- Security Warning -->
               <div style="background-color:#FEF2F2;border:1px solid #FECACA;padding:12px 14px;border-radius:6px;margin:0 0 8px 0;">
                 <p style="margin:0;font-size:12px;line-height:1.55;color:#7F1D1D;">
-                  <strong>Security Warning:</strong> Never share this OTP with anyone, including anyone claiming to represent JanYojna or a government office. If you did not request this code, ignore this email and change your password immediately.
+                  <strong>${copy.warningLabel}</strong> ${copy.warning}
                 </p>
               </div>
             </td>
@@ -144,7 +145,7 @@ export function buildOtpEmailHtml({
           <tr>
             <td style="background-color:#F8FAFD;padding:16px 28px;border-top:1px solid #E5ECF3;">
               <p style="margin:0;font-size:11px;line-height:1.5;color:#64748B;">
-                This is an automated security email sent by <strong>JanYojna</strong>. Please do not reply directly to this message.
+                ${copy.footer}
               </p>
             </td>
           </tr>
@@ -161,25 +162,23 @@ export function buildOtpEmailText({
   otp,
   purpose,
   expiresMinutes = 5,
+  language = 'en',
 }: OtpEmailContentParams): string {
-  const safeName = (recipientName || '').trim() || 'Citizen';
-  const title =
-    purpose === 'signup'
-      ? 'Complete Your JanYojna Registration'
-      : 'JanYojna Sign-In Verification';
+  const copy = emailCopy[language];
+  const safeName = (recipientName || '').trim() || copy.citizen;
 
   return [
-    title,
+    purpose === 'signup' ? copy.signupHeading : copy.loginTitle,
     '',
-    `Hello ${safeName},`,
+    `${copy.hello} ${safeName},`,
     '',
-    `Your 6-digit JanYojna verification code is: ${otp}`,
+    copy.textCode.replace('{otp}', otp),
     '',
-    `This code is valid for ${expiresMinutes} minutes and can only be used once.`,
+    copy.textExpiry.replace('{minutes}', copy.minutes.replace('{n}', String(expiresMinutes))),
     '',
-    'Security Warning: Never share this code with anyone. If you did not request this verification, please ignore this email.',
+    copy.textWarning,
     '',
-    '- JanYojna Security Team',
+    `- ${copy.team}`,
   ].join('\n');
 }
 
@@ -199,6 +198,7 @@ export async function sendOtpEmail(params: {
   otp: string;
   purpose: OtpPurpose;
   expiresMinutes?: number;
+  language?: Language;
 }): Promise<{ ok: true; messageId: string } | { ok: false; code: 'SMTP_NOT_CONFIGURED' | 'EMAIL_DELIVERY_FAILED'; error: string }> {
   const config = getSmtpConfig();
   if (!config) {
@@ -211,10 +211,8 @@ export async function sendOtpEmail(params: {
   }
 
   const expiresMinutes = params.expiresMinutes ?? 5;
-  const subject =
-    params.purpose === 'signup'
-      ? 'JanYojna Email Verification Code (Valid for 5 Minutes)'
-      : 'JanYojna Login Verification OTP (Valid for 5 Minutes)';
+  const language = params.language ?? 'en';
+  const subject = emailCopy[language][params.purpose === 'signup' ? 'signupSubject' : 'loginSubject'];
 
   const transporter = nodemailer.createTransport({
     host: config.host,
@@ -244,12 +242,14 @@ export async function sendOtpEmail(params: {
         otp: params.otp,
         purpose: params.purpose,
         expiresMinutes,
+        language,
       }),
       html: buildOtpEmailHtml({
         recipientName: params.recipientName,
         otp: params.otp,
         purpose: params.purpose,
         expiresMinutes,
+        language,
       }),
     });
 

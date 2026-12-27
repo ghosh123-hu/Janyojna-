@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GoogleGenAI } from '@google/genai';
 import type { Language, Scheme } from '../../src/types.ts';
+import { localizeSchemeStatic } from './localize.ts';
 import { createAdminClient, createAnonClient, getSupabaseEnvStatus } from '../supabase.ts';
 
 export type TranslatableLanguage = 'hi' | 'mr';
@@ -571,8 +572,9 @@ async function generateFullSchemeWithGemini(
   }. Keep all document IDs unchanged.\n\nINPUT_JSON:\n${JSON.stringify(inputObj)}`;
 
   const candidates: Array<{ model: 'gemini-helium' | 'gemini-3.5-flash-lite'; thinkingLevel?: 'low' }> = [
-    { model: 'gemini-helium', thinkingLevel: 'low' },
+    // Flash-Lite first: a person is waiting on the page, and helium takes minutes on long schemes.
     { model: 'gemini-3.5-flash-lite' },
+    { model: 'gemini-helium', thinkingLevel: 'low' },
   ];
 
   let lastErr: unknown;
@@ -982,6 +984,8 @@ export function createSchemeTranslator(
                     resolvers.set(s.id, resolve);
                     rejectors.set(s.id, reject);
                   });
+                  // A rejection nobody else awaits must not take the server down.
+                  p.catch(() => {});
                   inFlight.set(fk, p);
                 }
 
@@ -1047,8 +1051,10 @@ export function createSchemeTranslator(
 
     const translatedSchemes = schemes.map((s) => {
       const hit = resolvedMap.get(s.id);
-      if (!hit) return s;
-      return applyTranslationToScheme(s, hit.fields, lang, hit.source);
+      // Fixed dataset phrases are localized even when no generated translation exists.
+      const base = localizeSchemeStatic(s, lang);
+      if (!hit) return base;
+      return applyTranslationToScheme(base, hit.fields, lang, hit.source);
     });
 
     const unresolvedCount = schemes.length - resolvedMap.size;

@@ -734,11 +734,11 @@ export function AdminDashboardPage() {
                       <td className="px-5 py-3.5">
                         <div className="font-semibold text-primary dark:text-dark-on-surface">{s.shortName}</div>
                         <div className="text-[11px] font-mono text-on-surface-muted dark:text-dark-on-surface-muted">
-                          {s.officialUrl ? s.officialDomain : s.officialUrlStatus || t.admin.officialUrlPendingMeta}
+                          {s.officialUrl ? s.officialDomain : translateValue(t.admin.urlStatus, s.officialUrlStatus) || t.admin.officialUrlPendingMeta}
                           {s.applicationUrl
                             ? ` · ${t.admin.applyPortalVerifiedMeta}`
                             : s.applicationUrlStatus && s.applicationUrlStatus !== 'PENDING_RESEARCH'
-                              ? ` · ${t.admin.applyStatusPrefix} ${s.applicationUrlStatus}`
+                              ? ` · ${t.admin.applyStatusPrefix} ${translateValue(t.admin.urlStatus, s.applicationUrlStatus)}`
                               : ''}
                         </div>
                       </td>

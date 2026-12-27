@@ -1,0 +1,694 @@
+{
+ "Refer to official notification": [
+  "आधिकारिक अधिसूचना देखें",
+  "अधिकृत अधिसूचना पहा"
+ ],
+ "Refer to official notification.": [
+  "आधिकारिक अधिसूचना देखें।",
+  "अधिकृत अधिसूचना पहा."
+ ],
+ "Refer to eligibility description below": [
+  "नीचे दिया गया पात्रता विवरण देखें",
+  "खालील पात्रता तपशील पहा"
+ ],
+ "Dataset snapshot (unverified). Confirm latest terms, dates, and final eligibility on the official government website before applying.": [
+  "डेटासेट की प्रति (असत्यापित)। आवेदन करने से पहले आधिकारिक सरकारी वेबसाइट पर नवीनतम शर्तें, तारीखें और अंतिम पात्रता की पुष्टि करें।",
+  "डेटासेटची प्रत (पडताळणी न झालेली). अर्ज करण्यापूर्वी अधिकृत सरकारी संकेतस्थळावर नवीनतम अटी, तारखा आणि अंतिम पात्रता तपासून घ्या."
+ ],
+ "Confirm exact issuance authority and format on the official government website.": [
+  "जारी करने वाले प्राधिकारी और प्रारूप की पुष्टि आधिकारिक सरकारी वेबसाइट पर करें।",
+  "कागदपत्र देणारे प्राधिकरण आणि त्याचा नमुना अधिकृत सरकारी संकेतस्थळावर तपासा."
+ ],
+ "Refer to the official government portal for issuance details.": [
+  "जारी होने की जानकारी के लिए आधिकारिक सरकारी पोर्टल देखें।",
+  "कागदपत्र मिळवण्याच्या माहितीसाठी अधिकृत सरकारी पोर्टल पहा."
+ ],
+ "Supporting Document": [
+  "सहायक दस्तावेज़",
+  "पूरक कागदपत्र"
+ ],
+ "Identity Proof": [
+  "पहचान प्रमाण",
+  "ओळखीचा पुरावा"
+ ],
+ "Education Proof": [
+  "शिक्षा प्रमाण",
+  "शैक्षणिक पुरावा"
+ ],
+ "Income / BPL Proof": [
+  "आय / बीपीएल प्रमाण",
+  "उत्पन्न / बीपीएल पुरावा"
+ ],
+ "Bank Proof": [
+  "बैंक खाते का प्रमाण",
+  "बँक खात्याचा पुरावा"
+ ],
+ "Address Proof": [
+  "पते का प्रमाण",
+  "पत्त्याचा पुरावा"
+ ],
+ "Category Certificate": [
+  "जाति / वर्ग प्रमाणपत्र",
+  "जात / प्रवर्ग प्रमाणपत्र"
+ ],
+ "Medical / Disability Proof": [
+  "चिकित्सा / दिव्यांगता प्रमाण",
+  "वैद्यकीय / दिव्यांगत्वाचा पुरावा"
+ ],
+ "Photograph": [
+  "फोटो",
+  "छायाचित्र"
+ ],
+ "Aadhaar Card": [
+  "आधार कार्ड",
+  "आधार कार्ड"
+ ],
+ "Key Scheme Benefits": [
+  "योजना के प्रमुख लाभ",
+  "योजनेचे प्रमुख लाभ"
+ ],
+ "Scheme Benefits": [
+  "योजना के लाभ",
+  "योजनेचे लाभ"
+ ],
+ "Primary Benefit": [
+  "मुख्य लाभ",
+  "मुख्य लाभ"
+ ],
+ "Female applicants": [
+  "महिला आवेदक",
+  "महिला अर्जदार"
+ ],
+ "Male applicants": [
+  "पुरुष आवेदक",
+  "पुरुष अर्जदार"
+ ],
+ "PwD eligible": [
+  "दिव्यांगजन पात्र",
+  "दिव्यांग व्यक्ती पात्र"
+ ],
+ "BPL households": [
+  "बीपीएल परिवार",
+  "बीपीएल कुटुंबे"
+ ],
+ "Rural residents": [
+  "ग्रामीण निवासी",
+  "ग्रामीण रहिवासी"
+ ],
+ "Urban residents": [
+  "शहरी निवासी",
+  "शहरी रहिवासी"
+ ],
+ "General": [
+  "सामान्य",
+  "खुला प्रवर्ग"
+ ],
+ "SC": [
+  "अनुसूचित जाति (SC)",
+  "अनुसूचित जाती (SC)"
+ ],
+ "ST": [
+  "अनुसूचित जनजाति (ST)",
+  "अनुसूचित जमाती (ST)"
+ ],
+ "OBC": [
+  "अन्य पिछड़ा वर्ग (OBC)",
+  "इतर मागास वर्ग (OBC)"
+ ],
+ "Social welfare & Empowerment": [
+  "समाज कल्याण एवं सशक्तिकरण",
+  "समाजकल्याण व सक्षमीकरण"
+ ],
+ "Education & Learning": [
+  "शिक्षा एवं अधिगम",
+  "शिक्षण व अध्ययन"
+ ],
+ "Agriculture": [
+  "कृषि",
+  "कृषी"
+ ],
+ "Rural & Environment": [
+  "ग्रामीण एवं पर्यावरण",
+  "ग्रामीण व पर्यावरण"
+ ],
+ "Business & Entrepreneurship": [
+  "व्यवसाय एवं उद्यमिता",
+  "व्यवसाय व उद्योजकता"
+ ],
+ "Women and Child": [
+  "महिला एवं बाल",
+  "महिला व बालक"
+ ],
+ "Skills & Employment": [
+  "कौशल एवं रोज़गार",
+  "कौशल्य व रोजगार"
+ ],
+ "Banking": [
+  "बैंकिंग",
+  "बँकिंग"
+ ],
+ "Financial Services and Insurance": [
+  "वित्तीय सेवाएँ एवं बीमा",
+  "वित्तीय सेवा व विमा"
+ ],
+ "Health & Wellness": [
+  "स्वास्थ्य एवं कल्याण",
+  "आरोग्य व स्वास्थ्य"
+ ],
+ "Sports & Culture": [
+  "खेल एवं संस्कृति",
+  "क्रीडा व संस्कृती"
+ ],
+ "Housing & Shelter": [
+  "आवास एवं आश्रय",
+  "गृहनिर्माण व निवारा"
+ ],
+ "Science": [
+  "विज्ञान",
+  "विज्ञान"
+ ],
+ "IT & Communications": [
+  "आईटी एवं संचार",
+  "माहिती तंत्रज्ञान व दळणवळण"
+ ],
+ "Transport & Infrastructure": [
+  "परिवहन एवं अवसंरचना",
+  "वाहतूक व पायाभूत सुविधा"
+ ],
+ "Travel & Tourism": [
+  "यात्रा एवं पर्यटन",
+  "प्रवास व पर्यटन"
+ ],
+ "Utility & Sanitation": [
+  "जन-सुविधाएँ एवं स्वच्छता",
+  "नागरी सुविधा व स्वच्छता"
+ ],
+ "Public Safety": [
+  "सार्वजनिक सुरक्षा",
+  "सार्वजनिक सुरक्षा"
+ ],
+ "Law & Justice": [
+  "विधि एवं न्याय",
+  "कायदा व न्याय"
+ ],
+ "Individual": [
+  "व्यक्ति",
+  "व्यक्ती"
+ ],
+ "Business Entity": [
+  "व्यावसायिक इकाई",
+  "व्यावसायिक संस्था"
+ ],
+ "Family": [
+  "परिवार",
+  "कुटुंब"
+ ],
+ "Industries": [
+  "उद्योग",
+  "उद्योग"
+ ],
+ "Registered Societies": [
+  "पंजीकृत समितियाँ",
+  "नोंदणीकृत संस्था"
+ ],
+ "Self Help Groups (SHGS)": [
+  "स्वयं सहायता समूह (SHG)",
+  "स्वयं सहाय्यता गट (SHG)"
+ ],
+ "University / Institution": [
+  "विश्वविद्यालय / संस्थान",
+  "विद्यापीठ / संस्था"
+ ],
+ "Government Organisation": [
+  "सरकारी संगठन",
+  "सरकारी संघटना"
+ ],
+ "NGO": [
+  "गैर-सरकारी संगठन (NGO)",
+  "स्वयंसेवी संस्था (NGO)"
+ ],
+ "Joint Liability Groups (JLGS)": [
+  "संयुक्त देयता समूह (JLG)",
+  "संयुक्त दायित्व गट (JLG)"
+ ],
+ "Artists": [
+  "कलाकार",
+  "कलाकार"
+ ],
+ "Trust": [
+  "न्यास",
+  "विश्वस्त संस्था"
+ ],
+ "Institution": [
+  "संस्थान",
+  "संस्था"
+ ],
+ "All": [
+  "सभी",
+  "सर्व"
+ ],
+ "State Government": [
+  "राज्य सरकार",
+  "राज्य सरकार"
+ ],
+ "Sportsperson": [
+  "खिलाड़ी",
+  "खेळाडू"
+ ],
+ "Village": [
+  "गाँव",
+  "गाव"
+ ],
+ "Journalist": [
+  "पत्रकार",
+  "पत्रकार"
+ ],
+ "Visitor": [
+  "आगंतुक",
+  "अभ्यागत"
+ ],
+ "Please enter your full name (2–100 characters).": [
+  "कृपया अपना पूरा नाम दर्ज करें (2–100 अक्षर)।",
+  "कृपया तुमचे पूर्ण नाव लिहा (2–100 अक्षरे)."
+ ],
+ "Please enter a valid email address.": [
+  "कृपया मान्य ईमेल पता दर्ज करें।",
+  "कृपया वैध ईमेल पत्ता लिहा."
+ ],
+ "Password must be between 6 and 128 characters long.": [
+  "पासवर्ड 6 से 128 अक्षरों का होना चाहिए।",
+  "पासवर्ड 6 ते 128 अक्षरांचा असावा."
+ ],
+ "An account with this email address is already registered. Please sign in instead.": [
+  "इस ईमेल पते से खाता पहले से पंजीकृत है। कृपया साइन इन करें।",
+  "या ईमेल पत्त्यावर खाते आधीच नोंदलेले आहे. कृपया साइन इन करा."
+ ],
+ "An account with this email is already registered. Please sign in instead.": [
+  "इस ईमेल से खाता पहले से पंजीकृत है। कृपया साइन इन करें।",
+  "या ईमेलवर खाते आधीच नोंदलेले आहे. कृपया साइन इन करा."
+ ],
+ "Unable to send OTP. Please try again.": [
+  "OTP नहीं भेजा जा सका। कृपया फिर से प्रयास करें।",
+  "OTP पाठवता आला नाही. कृपया पुन्हा प्रयत्न करा."
+ ],
+ "OTP sent to your registered email address.": [
+  "आपके पंजीकृत ईमेल पर OTP भेज दिया गया है।",
+  "तुमच्या नोंदणीकृत ईमेलवर OTP पाठवला आहे."
+ ],
+ "Unable to initiate registration right now.": [
+  "अभी पंजीकरण शुरू नहीं हो सका।",
+  "सध्या नोंदणी सुरू करता आली नाही."
+ ],
+ "Please enter a valid email address and password.": [
+  "कृपया मान्य ईमेल पता और पासवर्ड दर्ज करें।",
+  "कृपया वैध ईमेल पत्ता आणि पासवर्ड लिहा."
+ ],
+ "Invalid email or password.": [
+  "ईमेल या पासवर्ड गलत है।",
+  "ईमेल किंवा पासवर्ड चुकीचा आहे."
+ ],
+ "Invalid login credentials": [
+  "ईमेल या पासवर्ड गलत है।",
+  "ईमेल किंवा पासवर्ड चुकीचा आहे."
+ ],
+ "Email not confirmed": [
+  "ईमेल की पुष्टि नहीं हुई है।",
+  "ईमेलची पुष्टी झालेली नाही."
+ ],
+ "Unable to sign in right now.": [
+  "अभी साइन इन नहीं हो सका।",
+  "सध्या साइन इन करता आले नाही."
+ ],
+ "Invalid verification request parameters.": [
+  "सत्यापन अनुरोध अमान्य है।",
+  "पडताळणीची विनंती अवैध आहे."
+ ],
+ "Please enter the 6-digit numeric verification code.": [
+  "कृपया 6 अंकों का सत्यापन कोड दर्ज करें।",
+  "कृपया 6 अंकी पडताळणी कोड लिहा."
+ ],
+ "Your email has been verified and your account is active. Please sign in.": [
+  "आपका ईमेल सत्यापित हो गया है और खाता सक्रिय है। कृपया साइन इन करें।",
+  "तुमचा ईमेल पडताळला गेला असून खाते सक्रिय आहे. कृपया साइन इन करा."
+ ],
+ "Registration did not return a user record.": [
+  "पंजीकरण से उपयोगकर्ता रिकॉर्ड नहीं मिला।",
+  "नोंदणीतून वापरकर्त्याची नोंद मिळाली नाही."
+ ],
+ "Your verification took too long and the underlying session expired. Please sign in again.": [
+  "सत्यापन में अधिक समय लगने से सत्र समाप्त हो गया। कृपया फिर से साइन इन करें।",
+  "पडताळणीला जास्त वेळ लागल्याने सत्र संपले. कृपया पुन्हा साइन इन करा."
+ ],
+ "Unable to verify OTP right now.": [
+  "अभी OTP सत्यापित नहीं हो सका।",
+  "सध्या OTP पडताळता आला नाही."
+ ],
+ "Invalid resend OTP request parameters.": [
+  "OTP दोबारा भेजने का अनुरोध अमान्य है।",
+  "OTP पुन्हा पाठवण्याची विनंती अवैध आहे."
+ ],
+ "Unable to resend OTP right now.": [
+  "अभी OTP दोबारा नहीं भेजा जा सका।",
+  "सध्या OTP पुन्हा पाठवता आला नाही."
+ ],
+ "Could not send reset email.": [
+  "रीसेट ईमेल नहीं भेजा जा सका।",
+  "रीसेट ईमेल पाठवता आला नाही."
+ ],
+ "If an account matches this email, Supabase has sent password recovery instructions.": [
+  "यदि इस ईमेल से कोई खाता है, तो पासवर्ड पुनर्प्राप्ति के निर्देश भेज दिए गए हैं।",
+  "या ईमेलचे खाते असल्यास पासवर्ड पुनर्प्राप्तीच्या सूचना पाठवल्या आहेत."
+ ],
+ "Unable to process password recovery right now.": [
+  "अभी पासवर्ड पुनर्प्राप्ति नहीं हो सकी।",
+  "सध्या पासवर्ड पुनर्प्राप्ती करता आली नाही."
+ ],
+ "Refresh token required.": [
+  "रिफ़्रेश टोकन आवश्यक है।",
+  "रिफ्रेश टोकन आवश्यक आहे."
+ ],
+ "Session expired. Please sign in again.": [
+  "सत्र समाप्त हो गया। कृपया फिर से साइन इन करें।",
+  "सत्र संपले. कृपया पुन्हा साइन इन करा."
+ ],
+ "Could not refresh session.": [
+  "सत्र रिफ़्रेश नहीं हो सका।",
+  "सत्र रिफ्रेश करता आले नाही."
+ ],
+ "Could not load current user profile.": [
+  "वर्तमान प्रोफ़ाइल लोड नहीं हो सकी।",
+  "सध्याची प्रोफाइल लोड करता आली नाही."
+ ],
+ "Unable to load citizen workspace from Supabase.": [
+  "Supabase से नागरिक डैशबोर्ड लोड नहीं हो सका।",
+  "Supabase वरून नागरिक डॅशबोर्ड लोड करता आला नाही."
+ ],
+ "Invalid profile data.": [
+  "प्रोफ़ाइल डेटा अमान्य है।",
+  "प्रोफाइल डेटा अवैध आहे."
+ ],
+ "Could not update profile.": [
+  "प्रोफ़ाइल अपडेट नहीं हो सकी।",
+  "प्रोफाइल अद्ययावत करता आली नाही."
+ ],
+ "Unable to save profile right now.": [
+  "अभी प्रोफ़ाइल सहेजी नहीं जा सकी।",
+  "सध्या प्रोफाइल जतन करता आली नाही."
+ ],
+ "Updated citizen profile for": [
+  "नागरिक प्रोफ़ाइल अपडेट की:",
+  "नागरिक प्रोफाइल अद्ययावत केली:"
+ ],
+ "Scheme ID required.": [
+  "योजना ID आवश्यक है।",
+  "योजना ID आवश्यक आहे."
+ ],
+ "Could not remove saved scheme.": [
+  "सहेजी गई योजना हटाई नहीं जा सकी।",
+  "जतन केलेली योजना काढता आली नाही."
+ ],
+ "Removed saved scheme:": [
+  "सहेजी गई योजना हटाई:",
+  "जतन केलेली योजना काढली:"
+ ],
+ "Could not save scheme.": [
+  "योजना सहेजी नहीं जा सकी।",
+  "योजना जतन करता आली नाही."
+ ],
+ "Saved": [
+  "सहेजी:",
+  "जतन केली:"
+ ],
+ "Unable to update saved schemes.": [
+  "सहेजी गई योजनाएँ अपडेट नहीं हो सकीं।",
+  "जतन केलेल्या योजना अद्ययावत करता आल्या नाहीत."
+ ],
+ "Document ID required.": [
+  "दस्तावेज़ ID आवश्यक है।",
+  "कागदपत्र ID आवश्यक आहे."
+ ],
+ "Could not update document checklist status.": [
+  "दस्तावेज़ सूची की स्थिति अपडेट नहीं हो सकी।",
+  "कागदपत्र यादीची स्थिती अद्ययावत करता आली नाही."
+ ],
+ "Marked ready in checklist:": [
+  "सूची में तैयार चिह्नित किया:",
+  "यादीत तयार म्हणून नोंदवले:"
+ ],
+ "Marked pending in checklist:": [
+  "सूची में लंबित चिह्नित किया:",
+  "यादीत प्रलंबित म्हणून नोंदवले:"
+ ],
+ "Unable to update document checklist.": [
+  "दस्तावेज़ सूची अपडेट नहीं हो सकी।",
+  "कागदपत्र यादी अद्ययावत करता आली नाही."
+ ],
+ "Invalid eligibility check record.": [
+  "पात्रता जाँच का रिकॉर्ड अमान्य है।",
+  "पात्रता तपासणीची नोंद अवैध आहे."
+ ],
+ "Could not record eligibility check.": [
+  "पात्रता जाँच दर्ज नहीं हो सकी।",
+  "पात्रता तपासणी नोंदवता आली नाही."
+ ],
+ "Checked eligibility for": [
+  "पात्रता जाँची:",
+  "पात्रता तपासली:"
+ ],
+ "Unable to record eligibility history.": [
+  "पात्रता इतिहास दर्ज नहीं हो सका।",
+  "पात्रता इतिहास नोंदवता आला नाही."
+ ],
+ "Supabase credentials are not configured.": [
+  "Supabase क्रेडेंशियल सेट नहीं हैं।",
+  "Supabase क्रेडेन्शियल्स सेट केलेली नाहीत."
+ ],
+ "Neither Supabase public.schemes nor the local schemes dataset is currently available.": [
+  "अभी न Supabase public.schemes और न ही स्थानीय योजना डेटासेट उपलब्ध है।",
+  "सध्या Supabase public.schemes किंवा स्थानिक योजना डेटासेट यांपैकी काहीही उपलब्ध नाही."
+ ],
+ "Provide at least one scheme ID to translate.": [
+  "अनुवाद के लिए कम से कम एक योजना ID दें।",
+  "अनुवादासाठी किमान एक योजना ID द्या."
+ ],
+ "Unable to translate schemes right now.": [
+  "अभी योजनाओं का अनुवाद नहीं हो सका।",
+  "सध्या योजनांचा अनुवाद करता आला नाही."
+ ],
+ "Unable to evaluate scheme matches right now.": [
+  "अभी योजनाओं का मिलान नहीं हो सका।",
+  "सध्या योजनांची जुळणी तपासता आली नाही."
+ ],
+ "Unable to reach Supabase.": [
+  "Supabase से संपर्क नहीं हो सका।",
+  "Supabase शी संपर्क होऊ शकला नाही."
+ ],
+ "Unable to load government schemes right now.": [
+  "अभी सरकारी योजनाएँ लोड नहीं हो सकीं।",
+  "सध्या सरकारी योजना लोड करता आल्या नाहीत."
+ ],
+ "Scheme ID is required.": [
+  "योजना ID आवश्यक है।",
+  "योजना ID आवश्यक आहे."
+ ],
+ "Scheme not found.": [
+  "योजना नहीं मिली।",
+  "योजना सापडली नाही."
+ ],
+ "Supabase public.schemes has 0 rows yet and no local snapshot is available.": [
+  "Supabase public.schemes में अभी कोई रिकॉर्ड नहीं है और स्थानीय प्रति भी उपलब्ध नहीं है।",
+  "Supabase public.schemes मध्ये अद्याप कोणतीही नोंद नाही आणि स्थानिक प्रतही उपलब्ध नाही."
+ ],
+ "Supabase public.schemes has 0 rows yet. Run npm run sync:supabase after creating the table.": [
+  "Supabase public.schemes में अभी कोई रिकॉर्ड नहीं है। तालिका बनाने के बाद npm run sync:supabase चलाएँ।",
+  "Supabase public.schemes मध्ये अद्याप कोणतीही नोंद नाही. तक्ता तयार केल्यावर npm run sync:supabase चालवा."
+ ],
+ "Supabase table public.schemes exists but has 0 rows yet. Import or sync the scheme records to enable live Supabase queries.": [
+  "Supabase की public.schemes तालिका में अभी कोई रिकॉर्ड नहीं है। लाइव क्वेरी के लिए योजना रिकॉर्ड आयात या सिंक करें।",
+  "Supabase च्या public.schemes तक्त्यात अद्याप कोणतीही नोंद नाही. थेट क्वेरीसाठी योजनांच्या नोंदी आयात किंवा सिंक करा."
+ ],
+ "Supabase is connected, but public.schemes has not been created yet. Run supabase/migrations/001_schemesaathi_integration.sql in your Supabase SQL Editor and sync the dataset.": [
+  "Supabase जुड़ा है, पर public.schemes तालिका अभी नहीं बनी है। Supabase SQL Editor में supabase/migrations/001_schemesaathi_integration.sql चलाएँ और डेटासेट सिंक करें।",
+  "Supabase जोडलेले आहे, पण public.schemes तक्ता अजून तयार केलेला नाही. Supabase SQL Editor मध्ये supabase/migrations/001_schemesaathi_integration.sql चालवा आणि डेटासेट सिंक करा."
+ ],
+ "Supabase is currently unavailable; showing local dataset snapshot.": [
+  "Supabase अभी उपलब्ध नहीं है; स्थानीय डेटासेट दिखाया जा रहा है।",
+  "Supabase सध्या उपलब्ध नाही; स्थानिक डेटासेट दाखवला जात आहे."
+ ],
+ "Unable to reach Supabase public.schemes; serving local dataset snapshot.": [
+  "Supabase public.schemes से संपर्क नहीं हो सका; स्थानीय डेटासेट दिखाया जा रहा है।",
+  "Supabase public.schemes शी संपर्क होऊ शकला नाही; स्थानिक डेटासेट दाखवला जात आहे."
+ ],
+ "Scheme loaded from local dataset snapshot (not yet synced to Supabase).": [
+  "योजना स्थानीय डेटासेट से ली गई है (अभी Supabase से सिंक नहीं हुई)।",
+  "योजना स्थानिक डेटासेटमधून घेतली आहे (अद्याप Supabase शी सिंक नाही)."
+ ],
+ "Supabase not configured; loaded from local dataset snapshot.": [
+  "Supabase सेट नहीं है; स्थानीय डेटासेट से लोड किया गया।",
+  "Supabase सेट केलेले नाही; स्थानिक डेटासेटमधून लोड केले."
+ ],
+ "Scheme name must be at least 3 characters.": [
+  "योजना का नाम कम से कम 3 अक्षरों का होना चाहिए।",
+  "योजनेचे नाव किमान 3 अक्षरांचे असावे."
+ ],
+ "Provide a valid http(s) Official Website URL.": [
+  "मान्य http(s) आधिकारिक वेबसाइट URL दें।",
+  "वैध http(s) अधिकृत संकेतस्थळ URL द्या."
+ ],
+ "Directory links such as myscheme.gov.in cannot be saved as Official Website URLs.": [
+  "myscheme.gov.in जैसे निर्देशिका लिंक आधिकारिक वेबसाइट URL के रूप में नहीं सहेजे जा सकते।",
+  "myscheme.gov.in सारखे निर्देशिका दुवे अधिकृत संकेतस्थळ URL म्हणून जतन करता येत नाहीत."
+ ],
+ "Application URL must be a valid http(s) link.": [
+  "आवेदन URL एक मान्य http(s) लिंक होना चाहिए।",
+  "अर्ज URL वैध http(s) दुवा असावा."
+ ],
+ "Directory links such as myscheme.gov.in cannot be saved as Application URLs.": [
+  "myscheme.gov.in जैसे निर्देशिका लिंक आवेदन URL के रूप में नहीं सहेजे जा सकते।",
+  "myscheme.gov.in सारखे निर्देशिका दुवे अर्ज URL म्हणून जतन करता येत नाहीत."
+ ],
+ "PDF/document links cannot be used as a direct Application URL. Put them in Guideline URL instead.": [
+  "PDF/दस्तावेज़ लिंक सीधे आवेदन URL नहीं हो सकते। उन्हें दिशानिर्देश URL में डालें।",
+  "PDF/कागदपत्र दुवे थेट अर्ज URL म्हणून वापरता येत नाहीत. ते मार्गदर्शिका URL मध्ये टाका."
+ ],
+ "Guideline URL must be a valid non-directory http(s) link.": [
+  "दिशानिर्देश URL एक मान्य http(s) लिंक होना चाहिए, निर्देशिका लिंक नहीं।",
+  "मार्गदर्शिका URL वैध http(s) दुवा असावा, निर्देशिका दुवा नसावा."
+ ],
+ "Invalid scheme record.": [
+  "योजना रिकॉर्ड अमान्य है।",
+  "योजनेची नोंद अवैध आहे."
+ ],
+ "Unable to save scheme to Supabase right now.": [
+  "अभी योजना Supabase में सहेजी नहीं जा सकी।",
+  "सध्या योजना Supabase मध्ये जतन करता आली नाही."
+ ],
+ "Scheme not found in Supabase.": [
+  "Supabase में योजना नहीं मिली।",
+  "Supabase मध्ये योजना सापडली नाही."
+ ],
+ "Official Website URL must be a valid http:// or https:// URL.": [
+  "आधिकारिक वेबसाइट URL मान्य http:// या https:// पता होना चाहिए।",
+  "अधिकृत संकेतस्थळ URL वैध http:// किंवा https:// पत्ता असावा."
+ ],
+ "myscheme.gov.in and directory links cannot be saved as Official Website URLs.": [
+  "myscheme.gov.in और निर्देशिका लिंक आधिकारिक वेबसाइट URL के रूप में नहीं सहेजे जा सकते।",
+  "myscheme.gov.in आणि निर्देशिका दुवे अधिकृत संकेतस्थळ URL म्हणून जतन करता येत नाहीत."
+ ],
+ "Application URL must be a valid http:// or https:// URL.": [
+  "आवेदन URL मान्य http:// या https:// पता होना चाहिए।",
+  "अर्ज URL वैध http:// किंवा https:// पत्ता असावा."
+ ],
+ "myscheme.gov.in and directory links cannot be saved as Application URLs.": [
+  "myscheme.gov.in और निर्देशिका लिंक आवेदन URL के रूप में नहीं सहेजे जा सकते।",
+  "myscheme.gov.in आणि निर्देशिका दुवे अर्ज URL म्हणून जतन करता येत नाहीत."
+ ],
+ "PDF/document links cannot be saved as direct Application URLs. Use Guideline URL instead.": [
+  "PDF/दस्तावेज़ लिंक सीधे आवेदन URL के रूप में नहीं सहेजे जा सकते। दिशानिर्देश URL का उपयोग करें।",
+  "PDF/कागदपत्र दुवे थेट अर्ज URL म्हणून जतन करता येत नाहीत. मार्गदर्शिका URL वापरा."
+ ],
+ "Guideline URL must be a valid non-directory http:// or https:// URL.": [
+  "दिशानिर्देश URL मान्य http:// या https:// पता होना चाहिए, निर्देशिका लिंक नहीं।",
+  "मार्गदर्शिका URL वैध http:// किंवा https:// पत्ता असावा, निर्देशिका दुवा नसावा."
+ ],
+ "Invalid officialUrlStatus value.": [
+  "officialUrlStatus का मान अमान्य है।",
+  "officialUrlStatus चे मूल्य अवैध आहे."
+ ],
+ "Cannot set officialUrlStatus=VERIFIED without a verified Official Website URL.": [
+  "सत्यापित आधिकारिक वेबसाइट URL के बिना officialUrlStatus=VERIFIED नहीं किया जा सकता।",
+  "पडताळलेल्या अधिकृत संकेतस्थळ URL शिवाय officialUrlStatus=VERIFIED करता येत नाही."
+ ],
+ "Invalid applicationUrlStatus value.": [
+  "applicationUrlStatus का मान अमान्य है।",
+  "applicationUrlStatus चे मूल्य अवैध आहे."
+ ],
+ "Cannot set applicationUrlStatus=VERIFIED without a verified Application Portal URL.": [
+  "सत्यापित आवेदन पोर्टल URL के बिना applicationUrlStatus=VERIFIED नहीं किया जा सकता।",
+  "पडताळलेल्या अर्ज पोर्टल URL शिवाय applicationUrlStatus=VERIFIED करता येत नाही."
+ ],
+ "Cannot mark a scheme as Verified without a verified non-myScheme Official Website URL.": [
+  "सत्यापित आधिकारिक वेबसाइट URL (myScheme के अलावा) के बिना योजना को सत्यापित चिह्नित नहीं किया जा सकता।",
+  "पडताळलेल्या अधिकृत संकेतस्थळ URL (myScheme वगळता) शिवाय योजना पडताळलेली म्हणून नोंदवता येत नाही."
+ ],
+ "No valid update fields provided.": [
+  "अपडेट के लिए कोई मान्य फ़ील्ड नहीं दिया गया।",
+  "अद्ययावत करण्यासाठी कोणतेही वैध फील्ड दिलेले नाही."
+ ],
+ "Could not update scheme in Supabase.": [
+  "Supabase में योजना अपडेट नहीं हो सकी।",
+  "Supabase मधील योजना अद्ययावत करता आली नाही."
+ ],
+ "Unable to update scheme in Supabase right now.": [
+  "अभी Supabase में योजना अपडेट नहीं हो सकी।",
+  "सध्या Supabase मधील योजना अद्ययावत करता आली नाही."
+ ],
+ "Unable to delete scheme from Supabase right now.": [
+  "अभी Supabase से योजना हटाई नहीं जा सकी।",
+  "सध्या Supabase मधून योजना हटवता आली नाही."
+ ],
+ "Please attach a CSV or JSON file.": [
+  "कृपया CSV या JSON फ़ाइल संलग्न करें।",
+  "कृपया CSV किंवा JSON फाइल जोडा."
+ ],
+ "Could not parse uploaded file. Check CSV/JSON formatting.": [
+  "अपलोड की गई फ़ाइल पढ़ी नहीं जा सकी। CSV/JSON प्रारूप जाँचें।",
+  "अपलोड केलेली फाइल वाचता आली नाही. CSV/JSON रचना तपासा."
+ ],
+ "Uploaded file contains no scheme rows.": [
+  "अपलोड की गई फ़ाइल में कोई योजना नहीं है।",
+  "अपलोड केलेल्या फाइलमध्ये कोणतीही योजना नाही."
+ ],
+ "No valid schemes found to import.": [
+  "आयात के लिए कोई मान्य योजना नहीं मिली।",
+  "आयातीसाठी कोणतीही वैध योजना सापडली नाही."
+ ],
+ "Unable to complete Supabase bulk import right now.": [
+  "अभी Supabase में थोक आयात पूरा नहीं हो सका।",
+  "सध्या Supabase मधील एकत्रित आयात पूर्ण करता आली नाही."
+ ],
+ "Authentication required. Please sign in.": [
+  "प्रमाणीकरण आवश्यक है। कृपया साइन इन करें।",
+  "प्रमाणीकरण आवश्यक आहे. कृपया साइन इन करा."
+ ],
+ "Your session is invalid or expired. Please sign in again.": [
+  "आपका सत्र अमान्य या समाप्त हो गया है। कृपया फिर से साइन इन करें।",
+  "तुमचे सत्र अवैध किंवा संपलेले आहे. कृपया पुन्हा साइन इन करा."
+ ],
+ "Application portal confirmed; information page still to confirm.": [
+  "आवेदन पोर्टल की पुष्टि हो चुकी है; जानकारी वाले पृष्ठ की पुष्टि बाकी है।",
+  "अर्ज पोर्टलची पुष्टी झाली आहे; माहिती पृष्ठाची पुष्टी बाकी आहे."
+ ],
+ "Availability depends on state notification and season.": [
+  "उपलब्धता राज्य की अधिसूचना और मौसम पर निर्भर करती है।",
+  "उपलब्धता राज्याच्या अधिसूचनेवर आणि हंगामावर अवलंबून आहे."
+ ],
+ "Enrolment is through banks and post offices; online application link not confirmed.": [
+  "नामांकन बैंकों और डाकघरों से होता है; ऑनलाइन आवेदन लिंक की पुष्टि नहीं हुई है।",
+  "नावनोंदणी बँका आणि टपाल कार्यालयांमार्फत होते; ऑनलाइन अर्ज दुव्याची पुष्टी झालेली नाही."
+ ],
+ "Enrolment through bank or post office; no dedicated application portal confirmed.": [
+  "नामांकन बैंक या डाकघर से होता है; किसी अलग आवेदन पोर्टल की पुष्टि नहीं हुई है।",
+  "नावनोंदणी बँक किंवा टपाल कार्यालयामार्फत होते; स्वतंत्र अर्ज पोर्टलची पुष्टी झालेली नाही."
+ ],
+ "NSP announcement shows fresh applications open for most states.": [
+  "NSP की घोषणा के अनुसार अधिकांश राज्यों के लिए नए आवेदन खुले हैं।",
+  "NSP च्या घोषणेनुसार बहुतेक राज्यांसाठी नवीन अर्ज खुले आहेत."
+ ],
+ "NSP: fresh applications close 31 Dec 2026; some states open later.": [
+  "NSP: नए आवेदन 31 दिसंबर 2026 को बंद होंगे; कुछ राज्यों में बाद में खुलेंगे।",
+  "NSP: नवीन अर्ज 31 डिसेंबर 2026 रोजी बंद होतील; काही राज्यांत नंतर सुरू होतील."
+ ],
+ "Registration is done through Common Service Centres on the portal.": [
+  "पंजीकरण कॉमन सर्विस सेंटर के माध्यम से पोर्टल पर होता है।",
+  "नोंदणी कॉमन सर्व्हिस सेंटरमार्फत पोर्टलवर केली जाते."
+ ],
+ "Reported renamed and revised in Oct 2026. Online route via UMANG not yet confirmed.": [
+  "अक्टूबर 2026 में नाम बदलने और संशोधन की सूचना है। UMANG से ऑनलाइन आवेदन की पुष्टि अभी नहीं हुई है।",
+  "ऑक्टोबर 2026 मध्ये नाव बदलून सुधारणा केल्याचे वृत्त आहे. UMANG द्वारे ऑनलाइन अर्जाची अद्याप पुष्टी झालेली नाही."
+ ],
+ "Reported renamed in Oct 2026. Online route via UMANG not yet confirmed.": [
+  "अक्टूबर 2026 में नाम बदलने की सूचना है। UMANG से ऑनलाइन आवेदन की पुष्टि अभी नहीं हुई है।",
+  "ऑक्टोबर 2026 मध्ये नाव बदलल्याचे वृत्त आहे. UMANG द्वारे ऑनलाइन अर्जाची अद्याप पुष्टी झालेली नाही."
+ ]
+}

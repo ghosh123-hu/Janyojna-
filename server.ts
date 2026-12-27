@@ -28,9 +28,12 @@ for (const envFile of ['.env.local', '.env']) {
 }
 
 const app = express();
+import { localizeResponses } from './server/services/localize.ts';
+
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '2mb' }));
+app.use(localizeResponses);
 
 function getGeminiApiKey(): string {
   return (process.env.GEMINI_API_KEY || '').trim();
