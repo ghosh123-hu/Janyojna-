@@ -89,8 +89,8 @@ export function AiAssistant() {
 
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
-  const [assistantRole, setAssistantRole] = useState<AssistantRole>('guide');
-  const [assistantMode, setAssistantMode] = useState<AssistantMode>('balanced');
+  const assistantRole: AssistantRole = 'guide';
+  const assistantMode: AssistantMode = 'fast';
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -217,7 +217,7 @@ export function AiAssistant() {
           {
             id: `err-${Date.now()}`,
             role: 'assistant',
-            text: data.error || t.assistant.errorGeneric,
+            text: t.assistant.errorGeneric,
             isError: true,
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           },
@@ -312,36 +312,6 @@ export function AiAssistant() {
           </div>
         </div>
 
-        {/* Role & Speed Selector Bar */}
-        <div className="px-3 py-2 bg-surface dark:bg-dark-surface border-b border-outline dark:border-dark-outline flex items-center gap-2 shrink-0">
-          <div className="flex-1 min-w-0">
-            <label htmlFor="ai-role-select" className="sr-only">{t.assistant.roleLabel}</label>
-            <select
-              id="ai-role-select"
-              value={assistantRole}
-              onChange={(e) => setAssistantRole(e.target.value as AssistantRole)}
-              className="w-full px-2 py-1 text-[11px] font-medium rounded-md border border-outline dark:border-dark-outline bg-surface-subtle dark:bg-dark-surface-container text-on-surface dark:text-dark-on-surface cursor-pointer focus:outline-none focus:border-secondary"
-            >
-              <option value="guide">{t.assistant.roleGuide}</option>
-              <option value="eligibility">{t.assistant.roleEligibility}</option>
-              <option value="documents">{t.assistant.roleDocuments}</option>
-            </select>
-          </div>
-          <div className="flex-1 min-w-0">
-            <label htmlFor="ai-mode-select" className="sr-only">{t.assistant.modeLabel}</label>
-            <select
-              id="ai-mode-select"
-              value={assistantMode}
-              onChange={(e) => setAssistantMode(e.target.value as AssistantMode)}
-              className="w-full px-2 py-1 text-[11px] font-medium rounded-md border border-outline dark:border-dark-outline bg-surface-subtle dark:bg-dark-surface-container text-on-surface dark:text-dark-on-surface cursor-pointer focus:outline-none focus:border-secondary"
-            >
-              <option value="fast">{t.assistant.modeFast}</option>
-              <option value="balanced">{t.assistant.modeBalanced}</option>
-              <option value="detailed">{t.assistant.modeDetailed}</option>
-            </select>
-          </div>
-        </div>
-
         {!geminiConfigured && (
           <div className="px-3.5 py-2.5 bg-warning-container/70 dark:bg-dark-warning-container/50 border-b border-warning/30 text-[11px] text-on-warning-container dark:text-dark-on-warning-container flex items-start gap-2 shrink-0">
             <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-warning" />
@@ -385,9 +355,6 @@ export function AiAssistant() {
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span>{msg.timestamp}</span>
-                    {msg.role === 'assistant' && msg.model && !msg.isError && (
-                      <span className="font-mono opacity-75 truncate">· {msg.model}</span>
-                    )}
                   </div>
                   {msg.role === 'assistant' && !msg.isError && msg.id !== 'welcome' && !msg.id.startsWith('welcome-') && (
                     <button
@@ -462,10 +429,6 @@ export function AiAssistant() {
             >
               <Send className="w-4 h-4" />
             </button>
-          </div>
-          <div className="text-[10px] text-on-surface-muted dark:text-dark-on-surface-muted flex items-center justify-between gap-2 px-0.5">
-            <span className="truncate">{t.assistant.multiTurnHint}</span>
-            <span className="shrink-0 opacity-80">{t.assistant.freeTierNote}</span>
           </div>
         </form>
       </div>

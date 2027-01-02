@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Fixed SchemeSaathi Official Citizen Portal Palette */
+  /* Fixed JanYojna Official Citizen Portal Palette */
   --color-primary-navy: #12365A;
   --color-navy-deep: #0B2136;
   --color-on-primary-navy: #FFFFFF;

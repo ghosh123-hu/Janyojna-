@@ -1,6 +1,6 @@
-# GOOGLE AI STUDIO BUILD MODE — APPLY THE COMBINED SCHEMESAATHI DESIGN TO MY EXISTING PROJECT
+# GOOGLE AI STUDIO BUILD MODE — APPLY THE COMBINED JANYOJNA DESIGN TO MY EXISTING PROJECT
 
-I am providing a combined SchemeSaathi HTML design reference (`index.html`) made by combining two government/public-service portal templates. Use it as a visual and UX reference, but integrate it into my EXISTING SchemeSaathi application.
+I am providing a combined JanYojna HTML design reference (`index.html`) made by combining two government/public-service portal templates. Use it as a visual and UX reference, but integrate it into my EXISTING JanYojna application.
 
 ## Non-negotiable rules
 1. Do not create a new separate website or replace the existing application with a static mockup.
@@ -12,7 +12,7 @@ I am providing a combined SchemeSaathi HTML design reference (`index.html`) made
 ## Design direction: combine the two references
 Use the best parts of both supplied templates:
 - Government information utility strip with skip-to-content and accessible text-size controls.
-- Clear SchemeSaathi brand/navigation header.
+- Clear JanYojna brand/navigation header.
 - Strong hero with scheme search and quick popular category chips.
 - Category-first exploration grid.
 - Guided eligibility finder.
@@ -21,7 +21,7 @@ Use the best parts of both supplied templates:
 - About section, FAQs, support area and detailed footer.
 - Responsive layout for mobile, tablet and desktop.
 
-Use a polished navy + teal + warm-neutral design, generous spacing, accessible contrast, readable typography, clear buttons and consistent cards. Keep SchemeSaathi branding. Do not copy the original reference sites' government logos, names, addresses, text or unrelated assets.
+Use a polished navy + teal + warm-neutral design, generous spacing, accessible contrast, readable typography, clear buttons and consistent cards. Keep JanYojna branding. Do not copy the original reference sites' government logos, names, addresses, text or unrelated assets.
 
 ## Scheme data integration
 Bind the UI to the existing live scheme data source instead of using preview records. Preserve original scheme IDs/slugs and existing fields. Search, state filter, category filter, scheme detail pages and eligibility matching must use actual records.
@@ -70,4 +70,4 @@ Reuse the existing Supabase client and actual schema. Inspect tables and RLS bef
 - Identify any manual Supabase/SMTP configuration still required.
 - Clearly distinguish working integration from visual-only placeholders.
 
-Final goal: SchemeSaathi should look like a polished, modern citizen-services portal while remaining the user's existing working project. Preserve the real project architecture and data. Do not claim completion for anything that has not been implemented and tested.
+Final goal: JanYojna should look like a polished, modern citizen-services portal while remaining the user's existing working project. Preserve the real project architecture and data. Do not claim completion for anything that has not been implemented and tested.

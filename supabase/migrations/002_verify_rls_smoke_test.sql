@@ -1,6 +1,6 @@
 -- =============================================================================
--- SchemeSaathi: Read-Only Verification Queries for Supabase SQL Editor
--- Run AFTER executing 001_schemesaathi_integration.sql to confirm setup.
+-- JanYojna: Read-Only Verification Queries for Supabase SQL Editor
+-- Run AFTER executing 001_janyojna_integration.sql to confirm setup.
 -- =============================================================================
 
 -- 1. Confirm tables exist and RLS is enabled

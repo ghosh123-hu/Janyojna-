@@ -968,7 +968,7 @@ export function buildSchemeInsertFromInput(
     };
   }
 
-  // Native SchemeSaathi structured record path (preserves full backward compatibility)
+  // Native JanYojna structured record path (preserves full backward compatibility)
   const category = String(input.category ?? 'Education & Scholarships').trim();
   if (!(ALLOWED_CATEGORIES as readonly string[]).includes(category)) {
     return { error: `Unsupported category "${category}" for "${name}".` };

@@ -108,9 +108,6 @@ describe('OtpChallengeManager & OTP security helpers', () => {
         email: 'user@example.in',
         displayName: 'User',
         role: 'citizen',
-        accessToken: 'tok-1',
-        refreshToken: 'ref-1',
-        expiresAt: null,
       },
       now: t0,
     });
@@ -143,9 +140,6 @@ describe('OtpChallengeManager & OTP security helpers', () => {
         email: 'lock@example.in',
         displayName: 'Lock',
         role: 'citizen',
-        accessToken: 'tok-2',
-        refreshToken: 'ref-2',
-        expiresAt: null,
       },
       now: t0,
     });

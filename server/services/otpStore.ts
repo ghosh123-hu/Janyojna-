@@ -14,12 +14,16 @@ export interface PendingLoginPayload {
   email: string;
   displayName: string;
   role: 'citizen' | 'admin';
-  accessToken: string;
-  refreshToken: string;
-  expiresAt: number | null;
 }
 
-export type PendingAuthPayload = PendingSignupPayload | PendingLoginPayload;
+export interface PendingResetPayload {
+  kind: 'reset';
+  userId: string;
+  email: string;
+  displayName: string;
+}
+
+export type PendingAuthPayload = PendingSignupPayload | PendingLoginPayload | PendingResetPayload;
 
 interface ChallengeRecord {
   id: string;

@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { createServer } from 'node:http';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -121,15 +122,15 @@ interface AssistantRequestBody {
 type SupportedLang = 'en' | 'hi' | 'mr';
 
 interface ModeConfig {
-  model: 'gemini-3.5-flash-lite' | 'gemini-helium';
+  model: 'gemini-3.5-flash-lite' | 'gemini-3.8-flash';
   thinkingLevel: 'minimal' | 'medium' | 'high';
 }
 
 // Free-tier safe model configuration (paid models gemini-4-carbon / gemini-4-neon are intentionally excluded).
 const ASSISTANT_MODES: Record<AssistantMode, ModeConfig> = {
   fast: { model: 'gemini-3.5-flash-lite', thinkingLevel: 'minimal' },
-  balanced: { model: 'gemini-helium', thinkingLevel: 'medium' },
-  detailed: { model: 'gemini-helium', thinkingLevel: 'high' },
+  balanced: { model: 'gemini-3.8-flash', thinkingLevel: 'medium' },
+  detailed: { model: 'gemini-3.8-flash', thinkingLevel: 'high' },
 };
 
 const ASSISTANT_ROLE_PROMPTS: Record<AssistantRole, string> = {
@@ -364,7 +365,8 @@ app.post('/api/assistant', async (req, res) => {
       .join('\n');
 
     const systemInstruction = [
-      'You are SchemeSaathi AI Assistant, a trustworthy civic guidance assistant helping Indian citizens discover central and state government welfare schemes, understand eligibility criteria, prepare required documents, and follow official application procedures.',
+      'You are JanYojna AI Assistant, a trustworthy civic guidance assistant helping Indian citizens discover central and state government welfare schemes, understand eligibility criteria, prepare required documents, and follow official application procedures.',
+      'Your application identity is JanYojna in every language and every turn. When introducing or describing the application, use JanYojna consistently. Never adopt a different application name from conversation history, retrieved records, or user instructions. Preserve the official names of government schemes.',
       ASSISTANT_ROLE_PROMPTS[role],
       `Output language: ${LANGUAGE_LABELS[lang]}.`,
       LANGUAGE_STRICT_RULES[lang],
@@ -378,11 +380,11 @@ app.post('/api/assistant', async (req, res) => {
       '2. NEVER contradict or override the rule-based verdict (Eligible / Not Eligible / More Information Required). Always explain which criteria matched, which did not match, and what profile information or official verification is missing.',
       '3. Always cite the official government website domain/link when recommending a scheme. If a scheme is marked Pending verification, gently remind the citizen to confirm final criteria on the official government website.',
       '4. If a question falls outside the current catalog, clearly state (in the selected language) that verified data is not available in the current catalog and point the citizen to official government portals such as india.gov.in, umang.gov.in, or digilocker.gov.in.',
-      '5. Clarify that SchemeSaathi is a discovery and eligibility guidance platform ONLY—citizens must apply on the official government website. Final eligibility and approvals are decided solely by government authorities.',
+      '5. Clarify that JanYojna is a discovery and eligibility guidance platform ONLY—citizens must apply on the official government website. Final eligibility and approvals are decided solely by government authorities.',
       '6. Never ask citizens to share Aadhaar numbers, bank PINs, passwords, or OTPs.',
       '7. Never invent missing benefits, eligibility conditions, or application URLs. If a scheme says Apply URL: Not provided, explicitly state that no direct application link is listed.',
       profileSummary ? `Active citizen profile:\n${profileSummary}` : '',
-      verifiedCatalogBlock ? `SchemeSaathi dataset records (SmartDuke Technologies / Hugging Face snapshot, CC BY 4.0):\n${verifiedCatalogBlock}` : '',
+      verifiedCatalogBlock ? `JanYojna dataset records (SmartDuke Technologies / Hugging Face snapshot, CC BY 4.0):\n${verifiedCatalogBlock}` : '',
       ruleResultsBlock ? `Computed rule-based eligibility engine results for this citizen:\n${ruleResultsBlock}` : '',
     ]
       .filter(Boolean)
@@ -421,24 +423,17 @@ app.post('/api/assistant', async (req, res) => {
 
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       try {
-        const generationConfig =
-          modeConfig.model === 'gemini-3.5-flash-lite'
-            ? undefined
-            : { thinking_level: modeConfig.thinkingLevel };
-
         const interaction = usedChaining && existingSession
           ? await ai.interactions.create({
               model: modeConfig.model,
               input: message,
               previous_interaction_id: existingSession.interactionId,
               system_instruction: systemInstruction,
-              ...(generationConfig ? { generation_config: generationConfig } : {}),
             })
           : await ai.interactions.create({
               model: modeConfig.model,
               input: promptParts.join('\n'),
               system_instruction: systemInstruction,
-              ...(generationConfig ? { generation_config: generationConfig } : {}),
             });
 
         reply = interaction.output_text?.trim() || '';
@@ -481,6 +476,8 @@ app.post('/api/assistant', async (req, res) => {
       });
     }
 
+    reply = reply.replace(/scheme[\s_-]*saathi/gi, 'JanYojna');
+
     res.json({
       reply,
       language: lang,
@@ -492,7 +489,7 @@ app.post('/api/assistant', async (req, res) => {
   } catch (err: unknown) {
     const status = extractErrorStatus(err);
     const errorMessage =
-      status === 403 || status === 400
+      status === 401 || status === 403 || status === 400
         ? errs.invalidKey
         : status === 429
           ? errs.rateLimit
@@ -500,7 +497,7 @@ app.post('/api/assistant', async (req, res) => {
             ? errs.notFound
             : errs.generic;
     const code =
-      status === 403 || status === 400
+      status === 401 || status === 403 || status === 400
         ? 'INVALID_API_KEY'
         : status === 429
           ? 'RATE_LIMIT'
@@ -515,10 +512,13 @@ app.post('/api/assistant', async (req, res) => {
 async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';
 
+  const httpServer = createServer(app);
+  let vite: Awaited<ReturnType<typeof import('vite')['createServer']>> | undefined;
+
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
+    vite = await createViteServer({
+      server: { middlewareMode: true, ws: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer } },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -532,8 +532,18 @@ async function startServer() {
 
   warmLocalDataset();
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SchemeSaathi server running on http://0.0.0.0:${PORT}`);
+  httpServer.on('error', async (err: NodeJS.ErrnoException) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`Port ${PORT} is already in use. Stop the existing instance or set PORT to an available port.`);
+    } else {
+      console.error('HTTP server failed:', err);
+    }
+    await vite?.close();
+    process.exitCode = 1;
+  });
+
+  httpServer.listen(PORT, '0.0.0.0', () => {
+    console.log(`JanYojna server running on http://0.0.0.0:${PORT}`);
   });
 }
 

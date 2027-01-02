@@ -10,7 +10,7 @@ const BATCH_SIZE = 200;
 
 function printUsage() {
   console.log(`
-SchemeSaathi -> Supabase Dataset Sync
+JanYojna -> Supabase Dataset Sync
 
 Usage:
   npx tsx scripts/sync-to-supabase.ts [--dry-run] [--selected-200] [--verified-only] [--limit=N]
@@ -121,7 +121,7 @@ async function main() {
 
   const rows = Array.from(deduped.values());
 
-  console.log('=== SchemeSaathi Dataset Sync Summary ===');
+  console.log('=== JanYojna Dataset Sync Summary ===');
   console.log(`Mode                         : ${verifiedOnly ? 'verified-only' : selected200Only ? 'selected-200' : 'full-catalog'}`);
   console.log(`Source records read          : ${sourceList.length}`);
   console.log(`Unique records prepared      : ${rows.length}`);
@@ -158,7 +158,7 @@ async function main() {
   const { error: probeError } = await supabase.from('schemes').select('id', { count: 'exact' }).limit(1);
   if (probeError) {
     throw new Error(
-      `Cannot access public.schemes (${probeError.code || 'ERR'}: ${probeError.message}). Run supabase/migrations/001_schemesaathi_integration.sql in Supabase SQL Editor first.`,
+      `Cannot access public.schemes (${probeError.code || 'ERR'}: ${probeError.message}). Run supabase/migrations/001_janyojna_integration.sql in Supabase SQL Editor first.`,
     );
   }
 

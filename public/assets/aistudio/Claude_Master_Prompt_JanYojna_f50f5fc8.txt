@@ -1,8 +1,8 @@
-MASTER TASK: COMPLETE OFFICIAL GOVERNMENT PORTAL VERIFICATION FOR SCHEMESAATHI (ALL 4,693 SCHEMES)
+MASTER TASK: COMPLETE OFFICIAL GOVERNMENT PORTAL VERIFICATION FOR JANYOJNA (ALL 4,693 SCHEMES)
 
-You are working on my existing SchemeSaathi project. I am providing:
-1. SchemeSaathi_Updated_URL_Audit_4693.csv (preferred working CSV; includes all 4,693 original scheme records plus audit columns), and/or Schemes.csv (original source CSV).
-2. The existing SchemeSaathi project/repository files.
+You are working on my existing JanYojna project. I am providing:
+1. JanYojna_Updated_URL_Audit_4693.csv (preferred working CSV; includes all 4,693 original scheme records plus audit columns), and/or Schemes.csv (original source CSV).
+2. The existing JanYojna project/repository files.
 
 Your job is to DO THE WORK, not merely explain how I can do it. Research every scheme, update the full dataset, modify the existing website so the links work correctly, test it, and return the completed files and a clear report.
 
@@ -48,15 +48,15 @@ PROCESS ALL ROWS RELIABLY
 - Do not report completion unless the final output contains exactly 4,693 rows and every row has a final verification status.
 
 DATASET OUTPUT
-Create a final file named SchemeSaathi_Official_Portals_Complete.csv.
+Create a final file named JanYojna_Official_Portals_Complete.csv.
 - Keep all original columns and rows.
 - Set official_url to the verified scheme information page, or blank if not verified.
 - Set application_url to the verified direct application portal, or blank when offline/unavailable.
 - Keep original_official_url and original_apply_url for traceability.
 - Add official_url_status, application_url_status, source_url, verification_note, verified_at, and verification_source_title.
 - Ensure no active official_url or application_url contains myscheme.gov.in.
-- Create a second file SchemeSaathi_Unresolved_Portals.csv containing every row marked NOT_FOUND_AFTER_RESEARCH or NEEDS_MANUAL_REVIEW, with the reason and sources checked.
-- Create SchemeSaathi_Verification_Report.txt with exact counts: total processed, verified information pages, verified application portals, offline-only schemes, not found after research, manual review, broken URLs, and remaining pending. Counts must add up to 4,693. Also list the schemes with no verified official portal, not merely those whose original link was a PDF.
+- Create a second file JanYojna_Unresolved_Portals.csv containing every row marked NOT_FOUND_AFTER_RESEARCH or NEEDS_MANUAL_REVIEW, with the reason and sources checked.
+- Create JanYojna_Verification_Report.txt with exact counts: total processed, verified information pages, verified application portals, offline-only schemes, not found after research, manual review, broken URLs, and remaining pending. Counts must add up to 4,693. Also list the schemes with no verified official portal, not merely those whose original link was a PDF.
 
 WEBSITE IMPLEMENTATION
 Inspect the existing project first, then update the actual files that load and display scheme records.
@@ -67,7 +67,7 @@ Inspect the existing project first, then update the actual files that load and d
 - If no verified portal exists, show “Official portal not verified / currently unavailable” rather than linking to myScheme or guessing.
 - Hide or disable the Apply Now button when no verified application_url exists.
 - Open external links safely in a new tab using target="_blank" and rel="noopener noreferrer".
-- Preserve the current SchemeSaathi branding, layout, scheme cards, search, filters, eligibility checker, details page, and responsive behavior.
+- Preserve the current JanYojna branding, layout, scheme cards, search, filters, eligibility checker, details page, and responsive behavior.
 - Do not rewrite scheme descriptions, benefits, eligibility, or documents unless required for a link bug.
 - Add defensive validation so any myScheme URL is blocked from active buttons and never used as fallback.
 - Keep the dataset local/static if that is how the current project works. Do not add Supabase or a new backend.
@@ -77,6 +77,6 @@ TESTING AND FINAL DELIVERY
 - Test at least 20 schemes from different states/categories plus every edge case (verified official page, verified application portal, PDF-only source, offline-only, missing URL, unresolved URL).
 - Programmatically scan the final dataset and source code to confirm there are zero active myScheme redirects.
 - Confirm all 4,693 records remain present, with no duplicate slugs introduced and no original scheme data lost.
-- Provide the updated project files, SchemeSaathi_Official_Portals_Complete.csv, SchemeSaathi_Unresolved_Portals.csv, and SchemeSaathi_Verification_Report.txt.
+- Provide the updated project files, JanYojna_Official_Portals_Complete.csv, JanYojna_Unresolved_Portals.csv, and JanYojna_Verification_Report.txt.
 - In your final response, state exactly what you changed, the exact counts, the number of schemes for which no official portal was found after research, the number marked offline-only, and any remaining manual-review cases.
 - Do not claim that all schemes are complete if any records remain pending or unverified. State the limitation honestly and continue processing as far as your tools allow.

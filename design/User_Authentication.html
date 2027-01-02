@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign In &amp; Register — SchemeSaathi</title>
+  <title>Sign In &amp; Register — JanYojna</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="d10bc358cec6ed40===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -149,7 +149,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function() {
       try {
-        if (localStorage.getItem('schemesaathi_theme') === 'dark') {
+        if (localStorage.getItem('janyojna_theme') === 'dark') {
           document.documentElement.classList.add('dark');
         }
       } catch (e) {}
@@ -167,9 +167,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Top Utility Bar -->
   <div class="bg-primary dark:bg-dark-surface-container text-on-primary dark:text-dark-on-surface border-b border-secondary dark:border-dark-outline">
     <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-2 flex items-center justify-between gap-gutter-sm">
-      <a href="../homepage/SchemeSaathiHomepage.html" class="font-label text-label-md text-on-primary dark:text-dark-on-surface hover:underline inline-flex items-center gap-1.5">
+      <a href="../homepage/JanYojnaHomepage.html" class="font-label text-label-md text-on-primary dark:text-dark-on-surface hover:underline inline-flex items-center gap-1.5">
         <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
-        <span>Back to SchemeSaathi Home</span>
+        <span>Back to JanYojna Home</span>
       </a>
       <div id="header-actions-bar" class="flex items-center gap-1.5 relative">
         <button type="button" data-popup-trigger="popup-language" onclick="togglePopup(&#39;popup-language&#39;, event)" aria-label="Language options" aria-expanded="false" aria-controls="popup-language" title="Language" class="inline-flex items-center justify-center w-8 h-8 rounded border border-secondary dark:border-dark-outline bg-secondary/40 dark:bg-dark-surface text-on-primary dark:text-dark-on-surface hover:bg-secondary dark:hover:bg-dark-primary-container transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
@@ -212,7 +212,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <circle cx="21" cy="18" r="3.5" fill="#F59A23"></circle>
           <path d="M15.5 27.5C16.8 24.8 18.7 23.5 21 23.5C23.3 23.5 25.2 24.8 26.5 27.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
         </svg>
-        <h1 class="font-headline text-headline-md text-primary dark:text-dark-on-surface">SchemeSaathi Citizen Portal</h1>
+        <h1 class="font-headline text-headline-md text-primary dark:text-dark-on-surface">JanYojna Citizen Portal</h1>
         <p class="text-body-sm text-on-surface-muted dark:text-dark-on-surface-muted">UI demonstration — sign in or create a citizen account</p>
       </div>
 
@@ -310,7 +310,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div class="pt-gutter-sm border-t border-outline dark:border-dark-outline flex items-center justify-between text-body-sm text-on-surface-muted dark:text-dark-on-surface-muted">
         <a href="../admin-dashboard/AdminDashboard.html" class="hover:text-secondary dark:hover:text-dark-secondary-text">Admin Portal</a>
-        <a href="../homepage/SchemeSaathiHomepage.html" class="hover:text-secondary dark:hover:text-dark-secondary-text">Continue as Guest</a>
+        <a href="../homepage/JanYojnaHomepage.html" class="hover:text-secondary dark:hover:text-dark-secondary-text">Continue as Guest</a>
       </div>
     </div>
   </main>
@@ -389,7 +389,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
-      try { localStorage.setItem('schemesaathi_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      try { localStorage.setItem('janyojna_theme', isDark ? 'dark' : 'light'); } catch (e) {}
       updateThemeAria();
       return isDark;
     }
@@ -428,7 +428,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function selectPopupLanguage(lang) {
-      try { localStorage.setItem('schemesaathi_lang', lang); } catch (e) {}
+      try { localStorage.setItem('janyojna_lang', lang); } catch (e) {}
       document.querySelectorAll('.lang-opt-btn').forEach(btn => {
         const active = btn.getAttribute('data-lang-opt') === lang;
         const check = btn.querySelector('.lang-check');
@@ -452,7 +452,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.addEventListener('DOMContentLoaded', () => {
       updateThemeAria();
       try {
-        const savedLang = localStorage.getItem('schemesaathi_lang');
+        const savedLang = localStorage.getItem('janyojna_lang');
         if (savedLang) selectPopupLanguage(savedLang);
       } catch (e) {}
       try {

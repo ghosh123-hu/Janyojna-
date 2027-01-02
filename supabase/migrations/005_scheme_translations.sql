@@ -1,5 +1,5 @@
 -- =============================================================================
--- SchemeSaathi Multilingual Translation Storage (Non-Destructive Additive Migration)
+-- JanYojna Multilingual Translation Storage (Non-Destructive Additive Migration)
 -- Stores dynamic Hindi (hi) and Marathi (mr) translations alongside source hashes
 -- without ever mutating original English scheme records in public.schemes.
 -- =============================================================================

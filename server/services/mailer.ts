@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 
-export type OtpPurpose = 'signup' | 'login';
+export type OtpPurpose = 'signup' | 'login' | 'reset';
 
 export interface SmtpConfig {
   host: string;
@@ -64,11 +64,17 @@ export function buildOtpEmailHtml({
   const safeName = escapeHtml((recipientName || '').trim() || 'Citizen');
   const safeOtp = escapeHtml(otp.trim());
   const actionHeading =
-    purpose === 'signup' ? 'Complete Your JanYojna Registration' : 'Sign In Verification Code';
+    purpose === 'signup'
+      ? 'Complete Your JanYojna Registration'
+      : purpose === 'reset'
+        ? 'Reset Your JanYojna Password'
+        : 'Sign In Verification Code';
   const actionSummary =
     purpose === 'signup'
       ? 'Use the one-time verification code below to verify your email address and activate your JanYojna citizen account.'
-      : 'Use the one-time verification code below to verify your identity and complete your sign-in to JanYojna.';
+      : purpose === 'reset'
+        ? 'Use the one-time verification code below to verify your identity and reset your JanYojna password.'
+        : 'Use the one-time verification code below to verify your identity and complete your sign-in to JanYojna.';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -166,7 +172,9 @@ export function buildOtpEmailText({
   const title =
     purpose === 'signup'
       ? 'Complete Your JanYojna Registration'
-      : 'JanYojna Sign-In Verification';
+      : purpose === 'reset'
+        ? 'Reset Your JanYojna Password'
+        : 'JanYojna Sign-In Verification';
 
   return [
     title,
@@ -214,7 +222,9 @@ export async function sendOtpEmail(params: {
   const subject =
     params.purpose === 'signup'
       ? 'JanYojna Email Verification Code (Valid for 5 Minutes)'
-      : 'JanYojna Login Verification OTP (Valid for 5 Minutes)';
+      : params.purpose === 'reset'
+        ? 'JanYojna Password Reset Code (Valid for 5 Minutes)'
+        : 'JanYojna Login Verification OTP (Valid for 5 Minutes)';
 
   const transporter = nodemailer.createTransport({
     host: config.host,

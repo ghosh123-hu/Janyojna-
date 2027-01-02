@@ -1,5 +1,5 @@
 -- =============================================================================
--- SchemeSaathi: Email OTP Verification Audit Table (Idempotent)
+-- JanYojna: Email OTP Verification Audit Table (Idempotent)
 -- Target Project ID: zqgkctvlwsuqjlesqwbm
 -- Run in: Supabase Dashboard -> SQL Editor -> New Query -> Run
 --

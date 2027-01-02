@@ -197,8 +197,6 @@ export interface TranslationBundle {
     errorMissingKey: string;
     configNoticeTitle: string;
     configNoticeBody: string;
-    freeTierNote: string;
-    multiTurnHint: string;
     copyLabel: string;
     copiedLabel: string;
   };
@@ -320,8 +318,6 @@ export interface TranslationBundle {
     pageTitle: string;
     pageSubtitlePrefix: string;
     pageSubtitleSuffix: string;
-    matchingSchemesSuffix: string;
-    verifiedOfficialUrlsSuffix: string;
     searchPlaceholder: string;
     searchAria: string;
     clearSearchAria: string;
@@ -649,6 +645,10 @@ export interface TranslationBundle {
     resetTitle: string;
     resetSubtitle: string;
     sendResetBtn: string;
+    resetOtpSubtitlePrefix: string;
+    resetNewPasswordLabel: string;
+    resetPasswordBtn: string;
+    resetSuccessRedirect: string;
     backToSignIn: string;
     adminNote: string;
     continueGuest: string;
@@ -700,7 +700,6 @@ export interface TranslationBundle {
     errEmailVerifyRequired: string;
     errNetworkSignIn: string;
     errRegFailed: string;
-    errConfirmEmailFallback: string;
     errNetworkReg: string;
     errOtpVerifyInvalid: string;
     errNetworkOtpVerify: string;
@@ -754,9 +753,6 @@ export interface TranslationBundle {
     notConfigured: string;
     connectedReady: string;
     setupRequired: string;
-    authApiLabel: string;
-    reachable: string;
-    unavailable: string;
     tableLabel: string;
     exists: string;
     notCreatedYet: string;

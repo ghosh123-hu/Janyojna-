@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildOtpEmailHtml, buildOtpEmailText, escapeHtml, getSmtpConfig } from './mailer.ts';
 
-describe('Gmail SMTP Mailer & SchemeSaathi OTP Template', () => {
+describe('Gmail SMTP Mailer & JanYojna OTP Template', () => {
   it('escapes untrusted HTML characters safely', () => {
     const escaped = escapeHtml(`<script>alert("xss")</script> & 'test'`);
     assert.equal(escaped.includes('<script>'), false);
@@ -10,7 +10,7 @@ describe('Gmail SMTP Mailer & SchemeSaathi OTP Template', () => {
     assert.equal(escaped.includes('&amp;'), true);
   });
 
-  it('renders SchemeSaathi branded HTML OTP email without Vaani branding', () => {
+  it('renders JanYojna branded HTML OTP email without Vaani branding', () => {
     const html = buildOtpEmailHtml({
       recipientName: 'Priya <script>alert(1)</script>',
       otp: '482913',
@@ -18,7 +18,7 @@ describe('Gmail SMTP Mailer & SchemeSaathi OTP Template', () => {
       expiresMinutes: 5,
     });
 
-    assert.match(html, /SchemeSaathi/);
+    assert.match(html, /JanYojna/);
     assert.equal(/vaani/i.test(html), false);
     assert.equal(html.includes('<script>'), false);
     assert.match(html, /482913/);
@@ -34,7 +34,7 @@ describe('Gmail SMTP Mailer & SchemeSaathi OTP Template', () => {
       expiresMinutes: 5,
     });
 
-    assert.match(text, /SchemeSaathi/);
+    assert.match(text, /JanYojna/);
     assert.match(text, /Hello Ramesh Patil/);
     assert.match(text, /905124/);
     assert.match(text, /5 minutes/i);
@@ -53,7 +53,7 @@ describe('Gmail SMTP Mailer & SchemeSaathi OTP Template', () => {
       assert.equal(cfg.host, 'smtp.gmail.com');
       assert.equal(cfg.port, 465);
       assert.equal(cfg.secure, true);
-      assert.equal(cfg.fromName, 'SchemeSaathi');
+      assert.equal(cfg.fromName, 'JanYojna');
     } finally {
       if (prevUser === undefined) delete process.env.GMAIL_USER;
       else process.env.GMAIL_USER = prevUser;

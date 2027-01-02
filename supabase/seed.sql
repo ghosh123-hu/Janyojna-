@@ -1,5 +1,5 @@
 -- =============================================================================
--- SchemeSaathi: Idempotent Seed Data for public.schemes (12 verified schemes)
+-- JanYojna: Idempotent Seed Data for public.schemes (12 verified schemes)
 -- Covers: Senior Citizens, Students, Farmers, Women, Unemployed Citizens,
 --         Entrepreneurs, Economically Weaker Sections, Persons with Disabilities
 -- Run in Supabase SQL Editor AFTER running schema.sql.

@@ -5,7 +5,7 @@ import { loadTranslations } from './i18n/translations';
 import { readLanguage } from './i18n/languagePreference';
 
 async function start() {
-  const language = readLanguage(localStorage, 'schemesaathi_lang');
+  const language = readLanguage(localStorage, 'janyojna_lang');
   await loadTranslations(language);
   createRoot(document.getElementById('root')!).render(<App />);
 }

@@ -460,7 +460,7 @@ function buildTranslationSystemInstruction(lang: TranslatableLanguage, tier: Tra
         ].join('\n');
 
   return [
-    'You are an expert Indian government civic translator for SchemeSaathi.',
+    'You are an expert Indian government civic translator for JanYojna.',
     targetLangRule,
     tier === 'full'
       ? 'TASK: Translate EVERY complete scheme detail field faithfully and completely. NEVER summarize, truncate, skip, or paraphrase away eligibility conditions, exclusions, benefit amounts, documents, FAQs, or steps.'

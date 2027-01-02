@@ -23,7 +23,7 @@ import { BrandLogo } from '../components/BrandLogo';
 import { useApp } from '../context/AppContext';
 import { Language } from '../types';
 
-type AuthMode = 'login' | 'register' | 'admin-login' | 'forgot' | 'otp';
+type AuthMode = 'login' | 'register' | 'admin-login' | 'forgot' | 'otp' | 'reset';
 
 interface FieldErrors {
   name?: string;
@@ -106,6 +106,7 @@ export function AuthPage() {
     verifyOtpChallenge,
     resendOtpChallenge,
     requestPasswordReset,
+    resetPasswordWithOtp,
     logout,
     t,
   } = useApp();
@@ -117,6 +118,8 @@ export function AuthPage() {
   });
   const [showPwd, setShowPwd] = useState(false);
   const [showConfirmPwd, setShowConfirmPwd] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [showResetPwd, setShowResetPwd] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [resending, setResending] = useState(false);
 
@@ -281,14 +284,6 @@ export function AuthPage() {
       return;
     }
 
-    if (res.emailConfirmationRequired) {
-      setFeedback({
-        type: 'success',
-        text: res.message || t.auth.portalSubtitle,
-      });
-      setMode('login');
-      return;
-    }
     navigate('finder');
   };
 
@@ -316,22 +311,7 @@ export function AuthPage() {
       return;
     }
 
-    if (res.emailConfirmationRequired || res.requiresManualSignIn) {
-      setFeedback({
-        type: 'success',
-        text: res.message || t.auth.otpSentSuccess,
-      });
-      setOtpCode('');
-      setChallengeId('');
-      setMode('login');
-      return;
-    }
-
-    if (otpPurpose === 'signup') {
-      navigate('finder');
-    } else {
-      navigate(res.role === 'admin' ? 'admin' : 'dashboard');
-    }
+    navigate(res.role === 'admin' ? 'admin' : 'dashboard');
   };
 
   const handleResendOtp = async () => {
@@ -380,9 +360,58 @@ export function AuthPage() {
       setFeedback({ type: 'error', text: res.error || t.auth.errForgotEmail });
       return;
     }
+    if (res.challengeId) {
+      setChallengeId(res.challengeId);
+      setMaskedEmail(res.maskedEmail || cleanEmail);
+      setOtpCode('');
+      setNewPassword('');
+      setFieldErrors({});
+      setFeedback({
+        type: 'success',
+        text: res.message || t.auth.resetSubtitle,
+      });
+      setMode('reset');
+      return;
+    }
     setFeedback({
       type: 'success',
       text: res.message || t.auth.resetSubtitle,
+    });
+  };
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanEmail = email.trim();
+    const cleanOtp = otpCode.replace(/\D/g, '');
+    const nextErrors: FieldErrors = {};
+    if (cleanOtp.length !== 6) nextErrors.otp = t.auth.errOtpLength;
+    if (newPassword.length < 6) nextErrors.password = t.auth.errPasswordMin;
+    if (!cleanEmail || !EMAIL_PATTERN.test(cleanEmail)) nextErrors.email = t.auth.errValidEmail;
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      return;
+    }
+    setFieldErrors({});
+    setSubmitting(true);
+    setFeedback(null);
+    const res = await resetPasswordWithOtp({
+      challengeId,
+      email: cleanEmail,
+      otp: cleanOtp,
+      newPassword,
+    });
+    setSubmitting(false);
+    if (!res.ok) {
+      setFeedback({ type: 'error', text: res.error || t.auth.errOtpVerifyInvalid });
+      return;
+    }
+    setOtpCode('');
+    setNewPassword('');
+    setChallengeId('');
+    setMode('login');
+    setFeedback({
+      type: 'success',
+      text: res.message || t.auth.resetSuccessRedirect,
     });
   };
 
@@ -409,7 +438,9 @@ export function AuthPage() {
           ? t.auth.resetTitle
           : mode === 'otp'
             ? t.auth.otpTitle
-            : t.auth.cardLoginTitle;
+            : mode === 'reset'
+              ? t.auth.resetTitle
+              : t.auth.cardLoginTitle;
 
   const cardSubtitle =
     mode === 'register'
@@ -420,7 +451,9 @@ export function AuthPage() {
           ? t.auth.resetSubtitle
           : mode === 'otp'
             ? `${t.auth.otpSubtitlePrefix} ${maskedEmail}`
-            : t.auth.portalSubtitle;
+            : mode === 'reset'
+              ? `${t.auth.resetOtpSubtitlePrefix} ${maskedEmail}`
+              : t.auth.portalSubtitle;
 
   return (
     <div className="min-h-screen bg-[#F6F8FA] dark:bg-dark-surface-subtle flex flex-col">
@@ -993,6 +1026,92 @@ export function AuthPage() {
                 <button
                   type="button"
                   onClick={() => switchMode('login')}
+                  className="w-full py-1.5 text-xs font-semibold text-[#0F887B] dark:text-[#8FE0CA] hover:underline"
+                >
+                  {t.auth.backToSignIn}
+                </button>
+              </form>
+            )}
+
+            {/* Password Reset OTP + New Password Form */}
+            {mode === 'reset' && (
+              <form onSubmit={(e) => void handleResetPassword(e)} noValidate className="space-y-4">
+                <div>
+                  <label htmlFor="reset-otp-input" className="block text-xs font-semibold text-[#233B50] dark:text-dark-on-surface mb-1.5">
+                    {t.auth.otpInputLabel}
+                  </label>
+                  <div className="relative">
+                    <KeyRound className="w-4 h-4 text-[#738496] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      id="reset-otp-input"
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      maxLength={6}
+                      value={otpCode}
+                      onChange={(e) => {
+                        setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6));
+                        if (fieldErrors.otp) setFieldErrors((prev) => ({ ...prev, otp: undefined }));
+                      }}
+                      placeholder={t.auth.otpInputPlaceholder}
+                      className="w-full pl-10 pr-10 py-3 rounded-xl border border-[#D5E0E8] dark:border-dark-outline-strong bg-[#F9FBFC] dark:bg-dark-surface-container text-base font-mono tracking-[0.35em] placeholder:font-sans placeholder:text-sm placeholder:tracking-normal text-center text-[#102B46] dark:text-dark-on-surface focus:outline-none focus:bg-white focus:border-[#0F887B] focus:ring-2 focus:ring-[#0F887B]/20"
+                    />
+                  </div>
+                  {fieldErrors.otp && (
+                    <p className="text-xs text-[#B42318] dark:text-red-400 mt-1.5">{fieldErrors.otp}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="reset-new-password" className="block text-xs font-semibold text-[#233B50] dark:text-dark-on-surface mb-1.5">
+                    {t.auth.resetNewPasswordLabel}
+                  </label>
+                  <div className="relative">
+                    <Lock className="w-4 h-4 text-[#738496] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      id="reset-new-password"
+                      type={showResetPwd ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      value={newPassword}
+                      onChange={(e) => {
+                        setNewPassword(e.target.value);
+                        if (fieldErrors.password) setFieldErrors((prev) => ({ ...prev, password: undefined }));
+                      }}
+                      placeholder={t.auth.minCharsPlaceholder}
+                      className={passwordInputClass(fieldErrors.password)}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowResetPwd((prev) => !prev)}
+                      aria-label={showResetPwd ? t.auth.hidePassword : t.auth.showPassword}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#738496] hover:text-[#233B50] dark:hover:text-dark-on-surface"
+                    >
+                      {showResetPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                  {fieldErrors.password && (
+                    <p className="text-xs text-[#B42318] dark:text-red-400 mt-1.5">{fieldErrors.password}</p>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting || otpCode.length !== 6 || newPassword.length < 6}
+                  className="w-full py-3 px-4 rounded-xl bg-[#0F887B] hover:bg-[#0B746A] text-white text-sm font-semibold shadow-[0_8px_20px_rgba(15,136,123,0.22)] transition-all duration-150 disabled:opacity-55 inline-flex items-center justify-center gap-2"
+                >
+                  {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                  <span>{t.auth.resetPasswordBtn}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOtpCode('');
+                    setNewPassword('');
+                    setChallengeId('');
+                    setFieldErrors({});
+                    setFeedback(null);
+                    setMode('login');
+                  }}
                   className="w-full py-1.5 text-xs font-semibold text-[#0F887B] dark:text-[#8FE0CA] hover:underline"
                 >
                   {t.auth.backToSignIn}

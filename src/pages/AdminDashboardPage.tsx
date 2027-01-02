@@ -41,7 +41,6 @@ export function AdminDashboardPage() {
     schemes,
     datasetMeta,
     supabaseConnected,
-    supabaseAuthReachable,
     supabaseTableExists,
     supabaseProjectRef,
     supabaseSchemesCount,
@@ -367,7 +366,7 @@ export function AdminDashboardPage() {
                   </span>
                 </div>
                 <p className="text-xs text-on-surface-muted dark:text-dark-on-surface-muted">
-                  {t.admin.authApiLabel}: <strong>{supabaseAuthReachable ? t.admin.reachable : t.admin.unavailable}</strong> · {t.admin.tableLabel}{' '}
+                  {t.admin.tableLabel}{' '}
                   <span className="font-mono">public.schemes</span>:{' '}
                   <strong>{supabaseTableExists ? t.admin.exists : t.admin.notCreatedYet}</strong> · {t.admin.activeReadSource}:{' '}
                   <strong className="font-mono">{dataSource}</strong>
@@ -537,7 +536,7 @@ export function AdminDashboardPage() {
                 />
                 <a
                   href="/api/admin/schemes/csv-template"
-                  download="schemesaathi_schemes_template.csv"
+                  download="janyojna_schemes_template.csv"
                   className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-outline-strong dark:border-dark-outline-strong text-primary dark:text-dark-on-surface text-xs font-semibold hover:border-secondary whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5" />

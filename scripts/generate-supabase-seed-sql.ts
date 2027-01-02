@@ -157,9 +157,9 @@ function main() {
 
   const lines: string[] = [
     '-- =============================================================================',
-    '-- SchemeSaathi: Idempotent Upsert for 200 Selected Checkpoint Schemes',
+    '-- JanYojna: Idempotent Upsert for 200 Selected Checkpoint Schemes',
     '-- Target Project ID: zqgkctvlwsuqjlesqwbm',
-    '-- Prerequisites: Run supabase/migrations/001_schemesaathi_integration.sql first.',
+    '-- Prerequisites: Run supabase/migrations/001_janyojna_integration.sql first.',
     '-- Safe to re-run: Uses ON CONFLICT (id) DO UPDATE (zero duplicates, zero deletes).',
     `-- Records included: ${rows.length} selected schemes (21 official URLs verified, 16 apply portals verified, 7 manual review, 178 pending research).`,
     '-- =============================================================================',

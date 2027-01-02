@@ -73,16 +73,6 @@ export function getPublicSupabaseConfig(): {
   };
 }
 
-export function isAdminEmail(email: string | undefined | null): boolean {
-  if (!email) return false;
-  const raw = process.env.ADMIN_EMAILS || '';
-  const allowlist = raw
-    .split(',')
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
-  return allowlist.includes(email.trim().toLowerCase());
-}
-
 export function createAnonClient(): SupabaseClient {
   const url = getSupabaseUrl();
   const anonKey = getSupabasePublishableKey();
@@ -139,25 +129,9 @@ export function isValidHttpUrl(input: string): { valid: boolean; normalized: str
   }
 }
 
-export function formatRelativeTimestamp(iso: string | undefined): string {
-  if (!iso) return 'Just now';
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return 'Recently';
-  const diffMs = Date.now() - date.getTime();
-  const mins = Math.floor(diffMs / 60000);
-  if (mins < 1) return 'Just now';
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs} hour${hrs === 1 ? '' : 's'} ago`;
-  const days = Math.floor(hrs / 24);
-  if (days < 7) return `${days} day${days === 1 ? '' : 's'} ago`;
-  return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-}
-
 export interface SupabaseHealthReport {
   connected: boolean;
   reachable: boolean;
-  authReachable: boolean;
   tableExists: boolean;
   schemesCount: number | null;
   verifiedCount: number | null;
@@ -173,7 +147,6 @@ export async function probeSupabaseHealth(): Promise<SupabaseHealthReport> {
     return {
       connected: false,
       reachable: false,
-      authReachable: false,
       tableExists: false,
       schemesCount: null,
       verifiedCount: null,
@@ -181,30 +154,6 @@ export async function probeSupabaseHealth(): Promise<SupabaseHealthReport> {
       missingVars: status.missingVars,
       errorCode: 'MISSING_ENV',
       error: `Missing environment variables: ${status.missingVars.join(', ')}. Add them in Settings -> Secrets.`,
-    };
-  }
-
-  const url = getSupabaseUrl();
-  const key = getSupabasePublishableKey();
-
-  let authReachable = false;
-  try {
-    const authRes = await fetch(`${url.replace(/\/$/, '')}/auth/v1/settings`, {
-      headers: { apikey: key },
-    });
-    authReachable = authRes.ok;
-  } catch {
-    return {
-      connected: false,
-      reachable: false,
-      authReachable: false,
-      tableExists: false,
-      schemesCount: null,
-      verifiedCount: null,
-      projectRef: status.projectRef,
-      missingVars: [],
-      errorCode: 'NETWORK_ERROR',
-      error: 'Unable to reach Supabase project URL.',
     };
   }
 
@@ -218,7 +167,6 @@ export async function probeSupabaseHealth(): Promise<SupabaseHealthReport> {
       return {
         connected: false,
         reachable: true,
-        authReachable,
         tableExists: false,
         schemesCount: null,
         verifiedCount: null,
@@ -226,7 +174,7 @@ export async function probeSupabaseHealth(): Promise<SupabaseHealthReport> {
         missingVars: [],
         errorCode: code,
         error: isMissingTable
-          ? 'Connected to Supabase project, but public.schemes table does not exist yet. Run supabase/migrations/001_schemesaathi_integration.sql in the Supabase SQL Editor.'
+          ? 'Connected to Supabase project, but public.schemes table does not exist yet. Run supabase/migrations/001_janyojna_integration.sql in the Supabase SQL Editor.'
           : `Connected to Supabase project, but query failed (${code}): ${error.message}`,
       };
     }
@@ -244,7 +192,6 @@ export async function probeSupabaseHealth(): Promise<SupabaseHealthReport> {
     return {
       connected: true,
       reachable: true,
-      authReachable,
       tableExists: true,
       schemesCount: typeof count === 'number' ? count : 0,
       verifiedCount,
@@ -256,8 +203,7 @@ export async function probeSupabaseHealth(): Promise<SupabaseHealthReport> {
   } catch {
     return {
       connected: false,
-      reachable: authReachable,
-      authReachable,
+      reachable: false,
       tableExists: false,
       schemesCount: null,
       verifiedCount: null,

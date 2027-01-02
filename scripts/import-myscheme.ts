@@ -9,7 +9,7 @@ const BATCH_SIZE = 200;
 
 function printUsage() {
   console.log(`
-SchemeSaathi Scheme Dataset Importer
+JanYojna Scheme Dataset Importer
 
 Usage:
   npm run import:schemes -- <path-to-csv-or-json> [--dry-run] [--source=dataset]

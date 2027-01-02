@@ -1,8 +1,8 @@
-# SchemeSaathi
+# JanYojna
 
-SchemeSaathi helps citizens discover Indian Central and State government welfare schemes, understand eligibility criteria, prepare documents, and find application guidance. The portal supports English, Hindi, and Marathi.
+JanYojna helps citizens discover Indian Central and State government welfare schemes, understand eligibility criteria, prepare documents, and find application guidance. The portal supports English, Hindi, and Marathi.
 
-SchemeSaathi is an independent informational project. Check current eligibility, deadlines, and application instructions on the relevant official government portal.
+JanYojna is an independent informational project. Check current eligibility, deadlines, and application instructions on the relevant official government portal.
 
 ## Features
 

@@ -6,7 +6,7 @@ import { isBlockedDirectoryHost, isDocumentFileUrl, isSafeExternalUrl } from '..
 
 const CHECKPOINT_CSV_PATH = path.resolve(
   process.cwd(),
-  'public/assets/aistudio/SchemeSaathi_Selected_200_Checkpoint_a3112eda.csv',
+  'public/assets/aistudio/JanYojna_Selected_200_Checkpoint_a3112eda.csv',
 );
 const SCHEMES_JSON_PATH = path.resolve(process.cwd(), 'data/schemes.json');
 const META_JSON_PATH = path.resolve(process.cwd(), 'data/schemes-meta.json');
@@ -204,7 +204,7 @@ export function integrateVerified200() {
   fs.writeFileSync(SCHEMES_JSON_PATH, `${JSON.stringify(updatedSchemes, null, 2)}\n`, 'utf-8');
   fs.writeFileSync(META_JSON_PATH, `${JSON.stringify(updatedMeta, null, 2)}\n`, 'utf-8');
 
-  console.log('=== SchemeSaathi 200-Checkpoint Merge Summary ===');
+  console.log('=== JanYojna 200-Checkpoint Merge Summary ===');
   console.log(`Total dataset records preserved      : ${updatedSchemes.length}`);
   console.log(`Selected 200 checkpoint rows matched : ${matched200}`);
   console.log(`Verified Official Info URLs          : ${verifiedOfficialCount}`);

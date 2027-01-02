@@ -615,7 +615,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. HOW SCHEMESAATHI WORKS (3-Step Authoritative Navy Band) */}
+      {/* 6. HOW JANYOJNA WORKS (3-Step Authoritative Navy Band) */}
       <section className="bg-[#12365A] text-white py-16 lg:py-20">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
@@ -661,7 +661,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. WHY USE SCHEMESAATHI / ABOUT US */}
+      {/* 7. WHY USE JANYOJNA / ABOUT US */}
       <section
         id="about"
         className="bg-white dark:bg-dark-surface py-16 lg:py-20 border-b border-[#E2E8F0] dark:border-dark-outline scroll-mt-20"

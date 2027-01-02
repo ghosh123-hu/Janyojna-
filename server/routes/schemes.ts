@@ -50,7 +50,7 @@ function isMissingTableError(error: { code?: string; message?: string } | null):
 
 function buildMissingTableNotice(error: { code?: string; message?: string } | null): string {
   if (isMissingTableError(error)) {
-    return 'Supabase is connected, but public.schemes has not been created yet. Run supabase/migrations/001_schemesaathi_integration.sql in your Supabase SQL Editor and sync the dataset.';
+    return 'Supabase is connected, but public.schemes has not been created yet. Run supabase/migrations/001_janyojna_integration.sql in your Supabase SQL Editor and sync the dataset.';
   }
   return error?.message
     ? `Supabase query error (${error.code || 'ERROR'}): ${error.message}`
@@ -855,7 +855,7 @@ router.get('/admin/schemes/csv-template', (_req, res) => {
     '"Pending"',
   ].join(',');
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-  res.setHeader('Content-Disposition', 'attachment; filename="schemesaathi-import-template.csv"');
+  res.setHeader('Content-Disposition', 'attachment; filename="janyojna-import-template.csv"');
   res.send(`${header}\n${sample}\n`);
 });
 

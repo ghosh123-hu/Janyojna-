@@ -1,5 +1,5 @@
 -- =============================================================================
--- SchemeSaathi: Supabase Integration Migration (Non-Destructive & Idempotent)
+-- JanYojna: Supabase Integration Migration (Non-Destructive & Idempotent)
 -- Target Project ID: zqgkctvlwsuqjlesqwbm
 -- Run in: Supabase Dashboard -> SQL Editor -> New Query -> Run
 --
@@ -10,7 +10,7 @@
 --      id, slug, name, description, ministry, department, state, category,
 --      beneficiary_type, benefits, eligibility_text, documents_required,
 --      application_process, official_url, application_url, verification_status,
---      created_at, updated_at — while preserving all existing SchemeSaathi
+--      created_at, updated_at — while preserving all existing JanYojna
 --      structured eligibility columns.
 --   3. Preserves existing data (zero DROP TABLE, zero DELETE, zero TRUNCATE).
 --   4. Enables Row Level Security (RLS) on all tables and configures policies:

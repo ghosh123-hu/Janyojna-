@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -20,7 +20,26 @@ function PageLoading() {
 }
 
 function AppShell() {
-  const { route } = useApp();
+  const { route, authSession, authInitialized, navigate } = useApp();
+
+  useEffect(() => {
+    if (!authInitialized) return;
+    if ((route.page === 'dashboard' || route.page === 'admin') && authSession.role === 'guest') {
+      navigate('auth', { tab: route.page === 'admin' ? 'admin' : 'login' });
+      return;
+    }
+    if (route.page === 'admin' && authSession.role !== 'admin') {
+      navigate('dashboard');
+    }
+  }, [route.page, authSession.role, authInitialized, navigate]);
+
+  if (!authInitialized) {
+    return <PageLoading />;
+  }
+
+  if ((route.page === 'dashboard' || route.page === 'admin') && authSession.role === 'guest') {
+    return <PageLoading />;
+  }
 
   if (route.page === 'admin') {
     return <Suspense fallback={<PageLoading />}><AdminDashboardPage /></Suspense>;

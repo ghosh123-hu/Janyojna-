@@ -367,21 +367,6 @@ export function AllSchemesPage() {
                 {t.allSchemes.pageSubtitlePrefix} {totalCatalogCount.toLocaleString()} {t.allSchemes.pageSubtitleSuffix}
               </p>
             </div>
-
-            <div className="flex items-center gap-4 text-xs text-white/85 bg-white/10 px-4 py-2.5 rounded-xl border border-white/15 shrink-0 tabular-nums">
-              <span>
-                <strong className="text-white text-sm">{total.toLocaleString()}</strong> {t.allSchemes.matchingSchemesSuffix}
-              </span>
-              {typeof datasetMeta?.verifiedOfficialCount === 'number' && (
-                <>
-                  <span className="text-white/30">|</span>
-                  <span className="inline-flex items-center gap-1 text-[#34D399] font-semibold">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    {datasetMeta.verifiedOfficialCount} {t.allSchemes.verifiedOfficialUrlsSuffix}
-                  </span>
-                </>
-              )}
-            </div>
           </div>
 
           {/* Directory Search Bar */}

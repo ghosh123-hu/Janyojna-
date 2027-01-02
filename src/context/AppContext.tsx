@@ -23,13 +23,69 @@ import { normalizeEligibilityStatus } from '../utils/eligibility';
 import { buildHash, parseHashRoute } from '../utils/directoryQuery';
 
 const UI_PREF_KEYS = {
-  theme: 'schemesaathi_theme',
-  lang: 'schemesaathi_lang',
-  profile: 'schemesaathi_local_profile',
-  saved: 'schemesaathi_local_saved',
-  docs: 'schemesaathi_local_docs',
-  history: 'schemesaathi_local_history',
+  theme: 'janyojna_theme',
+  lang: 'janyojna_lang',
+  profile: 'janyojna_local_profile',
+  saved: 'janyojna_local_saved',
+  docs: 'janyojna_local_docs',
+  history: 'janyojna_local_history',
 };
+
+const AUTH_STORAGE_KEY = 'janyojna_auth_session_v1';
+
+interface StoredAuthSession {
+  accessToken: string;
+  refreshToken: string | null;
+  expiresAt: number | null;
+  user: { id: string; email: string; name: string; role: 'citizen' | 'admin' };
+}
+
+function readStoredAuthSession(): StoredAuthSession | null {
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StoredAuthSession>;
+    if (
+      typeof parsed.accessToken !== 'string' ||
+      !parsed.accessToken ||
+      !parsed.user ||
+      typeof parsed.user.id !== 'string' ||
+      typeof parsed.user.email !== 'string' ||
+      (parsed.user.role !== 'citizen' && parsed.user.role !== 'admin')
+    ) {
+      return null;
+    }
+    return {
+      accessToken: parsed.accessToken,
+      refreshToken: typeof parsed.refreshToken === 'string' ? parsed.refreshToken : null,
+      expiresAt: typeof parsed.expiresAt === 'number' ? parsed.expiresAt : null,
+      user: {
+        id: parsed.user.id,
+        email: parsed.user.email,
+        name: typeof parsed.user.name === 'string' ? parsed.user.name : parsed.user.email.split('@')[0],
+        role: parsed.user.role,
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredAuthSession(session: StoredAuthSession): void {
+  try {
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
+  } catch {
+    // Storage may be unavailable in private browsing; in-memory session still works.
+  }
+}
+
+function clearStoredAuthSession(): void {
+  try {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 const EMPTY_PROFILE: CitizenProfile = {
   name: '',
@@ -77,13 +133,11 @@ export interface AuthResult {
   message?: string;
   otpRequired?: boolean;
   challengeId?: string;
-  purpose?: 'signup' | 'login';
+  purpose?: 'signup' | 'login' | 'reset';
   maskedEmail?: string;
   expiresInSeconds?: number;
   resendCooldownSeconds?: number;
   retryAfterSeconds?: number;
-  emailConfirmationRequired?: boolean;
-  requiresManualSignIn?: boolean;
   role?: 'citizen' | 'admin';
 }
 
@@ -123,7 +177,6 @@ interface AppContextValue {
   supabaseConfigured: boolean;
   supabaseMissingVars: string[];
   supabaseConnected: boolean;
-  supabaseAuthReachable: boolean;
   supabaseTableExists: boolean;
   supabaseProjectRef: string | null;
   supabaseSchemesCount: number | null;
@@ -174,6 +227,7 @@ interface AppContextValue {
   eligibilityHistory: EligibilityHistoryItem[];
   recordEligibilityCheck: (scheme: Scheme, status: EligibilityHistoryItem['status'], matchedCount: number, totalRules: number) => void;
   authSession: AuthSession;
+  authInitialized: boolean;
   accessToken: string | null;
   loginWithPassword: (email: string, password: string) => Promise<AuthResult>;
   registerCitizen: (name: string, email: string, password: string) => Promise<AuthResult>;
@@ -189,6 +243,12 @@ interface AppContextValue {
     purpose: 'signup' | 'login';
   }) => Promise<AuthResult>;
   requestPasswordReset: (email: string) => Promise<AuthResult>;
+  resetPasswordWithOtp: (params: {
+    challengeId: string;
+    email: string;
+    otp: string;
+    newPassword: string;
+  }) => Promise<AuthResult>;
   logout: () => void;
   chatOpen: boolean;
   setChatOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -237,7 +297,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [supabaseConfigured, setSupabaseConfigured] = useState<boolean>(false);
   const [supabaseMissingVars, setSupabaseMissingVars] = useState<string[]>([]);
   const [supabaseConnected, setSupabaseConnected] = useState<boolean>(false);
-  const [supabaseAuthReachable, setSupabaseAuthReachable] = useState<boolean>(false);
   const [supabaseTableExists, setSupabaseTableExists] = useState<boolean>(false);
   const [supabaseProjectRef, setSupabaseProjectRef] = useState<string | null>(null);
   const [supabaseSchemesCount, setSupabaseSchemesCount] = useState<number | null>(null);
@@ -248,8 +307,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const t = useMemo(() => getTranslations(language), [language]);
 
-  const [accessToken, setAccessToken] = useState<string | null>(null);
-  const [authSession, setAuthSession] = useState<AuthSession>(GUEST_SESSION);
+  const [authInitialized, setAuthInitialized] = useState<boolean>(false);
+  const [accessToken, setAccessToken] = useState<string | null>(() => readStoredAuthSession()?.accessToken ?? null);
+  const [authSession, setAuthSession] = useState<AuthSession>(() => {
+    const stored = readStoredAuthSession();
+    if (!stored) return GUEST_SESSION;
+    return {
+      role: stored.user.role,
+      name: stored.user.name,
+      email: stored.user.email,
+      location: 'India',
+      initials: deriveInitials(stored.user.name),
+    };
+  });
   const [profile, setProfile] = useState<CitizenProfile>(() => {
     try {
       const saved = localStorage.getItem(UI_PREF_KEYS.profile);
@@ -367,7 +437,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const report = (await res.json().catch(() => ({}))) as {
         connected?: boolean;
         reachable?: boolean;
-        authReachable?: boolean;
         tableExists?: boolean;
         schemesCount?: number | null;
         verifiedCount?: number | null;
@@ -377,7 +446,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         error?: string | null;
       };
       setSupabaseConnected(Boolean(report.connected));
-      setSupabaseAuthReachable(Boolean(report.authReachable));
       setSupabaseTableExists(Boolean(report.tableExists));
       setSupabaseProjectRef(report.projectRef ?? null);
       setSupabaseSchemesCount(typeof report.schemesCount === 'number' ? report.schemesCount : null);
@@ -574,7 +642,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // Initial server health check + live scheme & Supabase status probe
+  // Initial server health check, session restore, and live scheme/Supabase status probe
   useEffect(() => {
     let active = true;
     const boot = async () => {
@@ -597,8 +665,95 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       } catch {
         // Handled by refreshSchemes below
       }
+
+      const stored = readStoredAuthSession();
+      let restoredToken: string | null = null;
+      let restoredRole: AuthSession['role'] = 'guest';
+
+      if (stored?.accessToken) {
+        try {
+          let token = stored.accessToken;
+          let refreshToken = stored.refreshToken;
+          let expiresAt = stored.expiresAt;
+          const fetchMe = (tokenValue: string) =>
+            fetch('/api/auth/me', { headers: { Authorization: `Bearer ${tokenValue}` } });
+
+          let meRes = await fetchMe(token);
+          if (meRes.status === 401 && refreshToken) {
+            const refreshRes = await fetch('/api/auth/refresh', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ refreshToken }),
+            });
+            if (refreshRes.ok) {
+              const refreshed = (await refreshRes.json().catch(() => ({}))) as {
+                accessToken?: string;
+                refreshToken?: string;
+                expiresAt?: number | null;
+              };
+              if (refreshed.accessToken) {
+                token = refreshed.accessToken;
+                refreshToken = refreshed.refreshToken ?? refreshToken;
+                expiresAt = refreshed.expiresAt ?? expiresAt;
+                meRes = await fetchMe(token);
+              }
+            }
+          }
+
+          if (meRes.ok) {
+            const me = (await meRes.json().catch(() => ({}))) as {
+              user?: { id: string; email: string; name: string; role: 'citizen' | 'admin' };
+              profile?: CitizenProfile | null;
+            };
+            if (me.user) {
+              const role = me.user.role;
+              if (active) {
+                setAccessToken(token);
+                setAuthSession({
+                  role,
+                  name: me.user.name,
+                  email: me.user.email,
+                  location: me.profile?.district
+                    ? `${me.profile.district}, ${me.profile.state}`
+                    : me.profile?.state || 'India',
+                  initials: deriveInitials(me.user.name),
+                });
+                if (me.profile) setProfile(me.profile);
+                writeStoredAuthSession({
+                  accessToken: token,
+                  refreshToken,
+                  expiresAt,
+                  user: me.user,
+                });
+              }
+              restoredToken = token;
+              restoredRole = role;
+            }
+          } else {
+            clearStoredAuthSession();
+            if (active) {
+              setAccessToken(null);
+              setAuthSession(GUEST_SESSION);
+            }
+          }
+        } catch {
+          // Keep the stored session for a transient network failure; user can retry.
+          restoredToken = stored.accessToken;
+          restoredRole = stored.user.role;
+        }
+      }
+
       if (active) {
-        await Promise.all([refreshSupabaseStatus(), refreshSchemes(null, 'guest')]);
+        setAuthInitialized(true);
+        if (restoredToken) {
+          await Promise.all([
+            refreshSupabaseStatus(),
+            loadWorkspace(restoredToken),
+            refreshSchemes(restoredToken, restoredRole),
+          ]);
+        } else {
+          await Promise.all([refreshSupabaseStatus(), refreshSchemes(null, 'guest')]);
+        }
       }
     };
     void boot();
@@ -1021,8 +1176,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       user: { id: string; email: string; name: string; role: 'citizen' | 'admin' };
       profile?: CitizenProfile | null;
       accessToken: string;
+      refreshToken?: string | null;
+      expiresAt?: number | null;
     }) => {
       setAccessToken(data.accessToken);
+      writeStoredAuthSession({
+        accessToken: data.accessToken,
+        refreshToken: data.refreshToken ?? null,
+        expiresAt: data.expiresAt ?? null,
+        user: data.user,
+      });
       setAuthSession({
         role: data.user.role,
         name: data.user.name,
@@ -1066,6 +1229,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           user?: { id: string; email: string; name: string; role: 'citizen' | 'admin' };
           profile?: CitizenProfile | null;
           accessToken?: string;
+          refreshToken?: string;
+          expiresAt?: number | null;
           error?: string;
           code?: string;
         };
@@ -1100,6 +1265,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           user: data.user,
           profile: data.profile,
           accessToken: data.accessToken,
+          refreshToken: data.refreshToken,
+          expiresAt: data.expiresAt,
         });
         return { ok: true, role: data.user.role };
       } catch {
@@ -1128,7 +1295,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           retryAfterSeconds?: number;
           user?: { id: string; email: string; name: string; role: 'citizen' | 'admin' };
           accessToken?: string;
-          emailConfirmationRequired?: boolean;
+          refreshToken?: string;
+          expiresAt?: number | null;
           message?: string;
           error?: string;
           code?: string;
@@ -1156,20 +1324,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           };
         }
 
-        if (!data.user) {
+        if (!data.user || !data.accessToken) {
           return { ok: false, error: data.error || bundle.auth.errRegFailed };
-        }
-        if (data.emailConfirmationRequired || !data.accessToken) {
-          return {
-            ok: true,
-            emailConfirmationRequired: true,
-            message: data.message || bundle.auth.errConfirmEmailFallback,
-          };
         }
 
         await applyAuthenticatedSession({
           user: data.user,
           accessToken: data.accessToken,
+          refreshToken: data.refreshToken,
+          expiresAt: data.expiresAt,
         });
         return { ok: true, role: data.user.role };
       } catch {
@@ -1195,12 +1358,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         });
         const data = (await res.json().catch(() => ({}))) as {
           ok?: boolean;
-          emailConfirmationRequired?: boolean;
-          requiresManualSignIn?: boolean;
           message?: string;
           user?: { id: string; email: string; name: string; role: 'citizen' | 'admin' };
           profile?: CitizenProfile | null;
           accessToken?: string;
+          refreshToken?: string;
+          expiresAt?: number | null;
           error?: string;
           code?: string;
         };
@@ -1213,13 +1376,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           };
         }
 
-        if (data.emailConfirmationRequired || data.requiresManualSignIn || !data.accessToken || !data.user) {
+        if (!data.accessToken || !data.user) {
           return {
-            ok: true,
-            emailConfirmationRequired: Boolean(data.emailConfirmationRequired),
-            requiresManualSignIn: Boolean(data.requiresManualSignIn),
-            message: data.message,
-            role: data.user?.role,
+            ok: false,
+            error: data.error || bundle.auth.errOtpVerifyInvalid,
+            code: data.code,
           };
         }
 
@@ -1227,6 +1388,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           user: data.user,
           profile: data.profile,
           accessToken: data.accessToken,
+          refreshToken: data.refreshToken,
+          expiresAt: data.expiresAt,
         });
         return { ok: true, role: data.user.role, message: data.message };
       } catch {
@@ -1293,9 +1456,47 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email }),
         });
-        const data = (await res.json().catch(() => ({}))) as { message?: string; error?: string };
+        const data = (await res.json().catch(() => ({}))) as {
+          message?: string;
+          error?: string;
+          challengeId?: string;
+          maskedEmail?: string;
+          expiresInSeconds?: number;
+        };
         if (!res.ok) {
           return { ok: false, error: data.error || bundle.auth.errResetInit };
+        }
+        return {
+          ok: true,
+          message: data.message,
+          challengeId: data.challengeId,
+          maskedEmail: data.maskedEmail,
+          expiresInSeconds: data.expiresInSeconds,
+        };
+      } catch {
+        return { ok: false, error: bundle.auth.errNetworkReset };
+      }
+    },
+    [language],
+  );
+
+  const resetPasswordWithOtp = useCallback(
+    async (params: {
+      challengeId: string;
+      email: string;
+      otp: string;
+      newPassword: string;
+    }): Promise<AuthResult> => {
+      const bundle = getTranslations(language);
+      try {
+        const res = await fetch('/api/auth/reset-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(params),
+        });
+        const data = (await res.json().catch(() => ({}))) as { message?: string; error?: string; code?: string };
+        if (!res.ok) {
+          return { ok: false, error: data.error || bundle.auth.errResetInit, code: data.code };
         }
         return { ok: true, message: data.message };
       } catch {
@@ -1306,7 +1507,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const logout = useCallback(() => {
-    const token = accessToken;
+    const stored = readStoredAuthSession();
+    const token = accessToken ?? stored?.accessToken ?? null;
+    const refreshToken = stored?.refreshToken ?? null;
+    clearStoredAuthSession();
     setAccessToken(null);
     setAuthSession(GUEST_SESSION);
     setProfile(EMPTY_PROFILE);
@@ -1314,10 +1518,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setDocReadyMap({});
     setActivities([]);
     setEligibilityHistory([]);
-    if (token) {
+    if (token || refreshToken) {
       void fetch('/api/auth/logout', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ refreshToken }),
       }).catch(() => {});
     }
     void refreshSchemes(null, 'guest');
@@ -1369,7 +1577,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       supabaseConfigured,
       supabaseMissingVars,
       supabaseConnected,
-      supabaseAuthReachable,
       supabaseTableExists,
       supabaseProjectRef,
       supabaseSchemesCount,
@@ -1398,12 +1605,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       eligibilityHistory,
       recordEligibilityCheck,
       authSession,
+      authInitialized,
       accessToken,
       loginWithPassword,
       registerCitizen,
       verifyOtpChallenge,
       resendOtpChallenge,
       requestPasswordReset,
+      resetPasswordWithOtp,
       logout,
       chatOpen,
       setChatOpen,
@@ -1441,7 +1650,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       supabaseConfigured,
       supabaseMissingVars,
       supabaseConnected,
-      supabaseAuthReachable,
       supabaseTableExists,
       supabaseProjectRef,
       supabaseSchemesCount,
@@ -1470,12 +1678,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       eligibilityHistory,
       recordEligibilityCheck,
       authSession,
+      authInitialized,
       accessToken,
       loginWithPassword,
       registerCitizen,
       verifyOtpChallenge,
       resendOtpChallenge,
       requestPasswordReset,
+      resetPasswordWithOtp,
       logout,
       chatOpen,
       chatMessages,
